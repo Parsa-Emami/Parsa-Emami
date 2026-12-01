@@ -44,6 +44,20 @@ def request(url, method):
         return None, url
 
 
+def github_source_url(url):
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != 'https' or parsed.netloc != 'github.com' or parsed.query:
+        return None
+    match = re.fullmatch(r'/Parsa-Emami/([A-Za-z0-9_.-]+)/blob/([a-f0-9]{40}|main)/(.+)', parsed.path)
+    if not match:
+        return None
+    repo, ref, path = match.groups()
+    parts = urllib.parse.unquote(path).split('/')
+    if any(part in ('', '.', '..') or '\\' in part for part in parts):
+        return None
+    return 'https://raw.githubusercontent.com/Parsa-Emami/' + repo + '/' + ref + '/' + path
+
+
 def check(url, probe=request, sleep=time.sleep):
     validate_link(url)
     attempts = []
@@ -70,12 +84,18 @@ def check(url, probe=request, sleep=time.sleep):
         result = 'inconclusive'
         if attempt < 2:
             sleep(2 ** attempt)
-    return {'url': url, 'status': status, 'result': result, 'attempts': attempts}
+    row = {'url': url, 'status': status, 'result': result, 'attempts': attempts}
+    source = github_source_url(url)
+    if result == 'inconclusive' and source:
+        source_status, source_final = probe(source, 'GET')
+        row['source_probe'] = {'url': source, 'status': source_status, 'final_url': source_final,
+                               'content_reachable': source_status == 200 and source_final == source}
+    return row
 
 
 def summarize(rows):
     counts = {key: sum(r['result'] == key for r in rows) for key in ('reachable', 'broken', 'inconclusive', 'manual_required')}
-    return {'counts': counts, 'all_verified': counts['reachable'] == len(rows) and bool(rows), 'links': rows}
+    return {'source_only_reachable': sum(bool(r.get('source_probe', {}).get('content_reachable')) for r in rows), 'counts': counts, 'all_verified': counts['reachable'] == len(rows) and bool(rows), 'links': rows}
 
 
 def exit_status(report, strict=False):
@@ -94,7 +114,7 @@ def main():
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(payload + '\n', encoding='utf-8')
-    print(json.dumps({'counts': report['counts'], 'all_verified': report['all_verified']}))
+    print(json.dumps({'counts': report['counts'], 'source_only_reachable': report['source_only_reachable'], 'all_verified': report['all_verified']}))
     for row in report['links']:
         if row['result'] != 'reachable':
             print(f"{row['result']}: HTTP {row['status']} {row['url']}")

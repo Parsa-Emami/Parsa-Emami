@@ -7,7 +7,7 @@
     {
       "id": "FA-01",
       "state": "partial",
-      "evidence": "Public Attestara viewer returned HTTP 200. New actual-browser capture job added; artifact and publication still unverified."
+      "evidence": "Actual Attestara browser capture job succeeded on run 46586207700; artifact inspection and publication remain open."
     },
     {
       "id": "FA-02",
@@ -32,7 +32,7 @@
     {
       "id": "FA-06",
       "state": "implemented",
-      "evidence": "Previous browser job failed before execution (Ubuntu 26.04 unsupported). Runner pinned to Ubuntu 24.04; 16-case evidence pending."
+      "evidence": "Browser job succeeded on run 46586207700 at 34530b5; fresh current-head evidence and human review remain open."
     },
     {
       "id": "FA-07",
@@ -47,7 +47,7 @@
     {
       "id": "FA-09",
       "state": "implemented",
-      "evidence": "Previous artifact: 68 reachable, zero broken, two HTTP 503 and one LinkedIn 999. Retry and explicit manual-required reporting added; new evidence pending."
+      "evidence": "Run 46586207700: 57 reachable, zero confirmed broken, 13 HTTP 503, one LinkedIn manual verification. Source fallback records raw file evidence separately; browser reachability remains unresolved."
     },
     {
       "id": "FA-10",
@@ -67,7 +67,7 @@
     {
       "id": "FA-13",
       "state": "implemented",
-      "evidence": "Permanent static, online, browser and product-capture jobs. Recovery committed; fresh execution pending."
+      "evidence": "Static, browser and capture jobs passed at 34530b5; online failed. Current-head acceptance pending."
     },
     {
       "id": "FA-14",
@@ -88,6 +88,21 @@
       "min_contrast": 5.145
     },
     "prior_browser": "Playwright 1.56.0 unsupported on Ubuntu 26.04",
-    "new_run_verified": false
+    "new_run_verified": false,
+    "followup_observation": {
+      "source_run": "https://github.com/Parsa-Emami/Parsa-Emami/actions/runs/46586207700",
+      "head": "34530b5a394fec6efd15a8ce004461a0127fbccc",
+      "static": "success",
+      "browser": "success",
+      "product_capture": "success",
+      "online": "failure",
+      "counts": {
+        "reachable": 57,
+        "broken": 0,
+        "inconclusive": 13,
+        "manual_required": 1
+      },
+      "scope": "Historical run, not acceptance of current main. Capture artifact not inspected."
+    }
   }
 }

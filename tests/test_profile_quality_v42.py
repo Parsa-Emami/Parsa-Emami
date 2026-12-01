@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 
 from profile_quality_gate import contrast, run
-from profile_online_links import collect
+from profile_online_links import collect, check, github_source_url, summarize, exit_status
 
 
 class ProfileQualityTests(unittest.TestCase):
@@ -26,3 +26,23 @@ class ProfileQualityTests(unittest.TestCase):
         self.assertTrue(any('/badge.svg?branch=main' in url for url in urls))
         self.assertTrue(any('/docs/evidence/C40.json' in url for url in urls))
         self.assertIn('https://parsaaemm.dev/resume/', urls)
+
+    def test_github_blob_source_fallback_is_not_browser_acceptance(self):
+        url = 'https://github.com/Parsa-Emami/Attestara/blob/main/docs/release/ARTIFACTS.md'
+        source = 'https://raw.githubusercontent.com/Parsa-Emami/Attestara/main/docs/release/ARTIFACTS.md'
+        def probe(target, method):
+            return (200 if target == source else 503), target
+        row = check(url, probe=probe, sleep=lambda _: None)
+        self.assertEqual(row['result'], 'inconclusive')
+        self.assertTrue(row['source_probe']['content_reachable'])
+        report = summarize([row])
+        self.assertEqual(report['source_only_reachable'], 1)
+        self.assertFalse(report['all_verified'])
+        self.assertEqual(exit_status(report), 1)
+
+    def test_no_fallback_for_confirmed_missing_or_untrusted_host(self):
+        url = 'https://github.com/Parsa-Emami/Attestara/blob/main/docs/missing.md'
+        self.assertEqual(check(url, probe=lambda target, method: (404, target), sleep=lambda _: None)['result'], 'broken')
+        self.assertIsNone(github_source_url('https://github.com.evil.example/Parsa-Emami/Attestara/blob/main/x'))
+        self.assertIsNone(github_source_url('https://github.com/Parsa-Emami/Attestara/blob/main/%2e%2e/x'))
+        self.assertIsNone(github_source_url('https://github.com/Other/Attestara/blob/main/x'))
