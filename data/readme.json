@@ -114,8 +114,8 @@
     "breachatlas": "v1.0.0"
   },
   "executive": {
-    "value": "I build maintainable backend systems and security-focused products, connecting application architecture, authorization boundaries and reproducible delivery.",
-    "positioning": "Backend & Full-Stack Engineering · Application Security · Security Architecture",
+    "value": "I build maintainable Laravel and Go systems, with security architecture, authorization boundaries and reproducible releases built into the delivery process.",
+    "positioning": "Backend / Full-Stack Engineering · Application Security",
     "workflows": {
       "attestara": "release-gate.yml",
       "keyhelix": "release-gate.yml",
@@ -134,18 +134,18 @@
     "architecture": [
       {
         "project": "Attestara",
-        "flow": "Artifact → digest and manifest checks → signature and trust evaluation → release passport",
-        "evidence": "https://parsaaemm.dev/projects/attestara/"
+        "flow": "Artifact → digest, manifest and SBOM checks → independently configured trust evaluation → release passport",
+        "evidence": "https://github.com/Parsa-Emami/Attestara/blob/4d93841e2a6b68b2082377cd2bc6cd9c71a21aea/docs/release/ARTIFACTS.md"
       },
       {
         "project": "PolicyHelix",
         "flow": "Request → policy evaluation → scoped upstream decision → revocation and audit",
-        "evidence": "https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md"
+        "evidence": "https://github.com/Parsa-Emami/Policyhelix/blob/4f7b135ab0429656d91f2b80a76e2a4938ffd5fe/docs/release/USER_GUIDE.md"
       },
       {
         "project": "BreachAtlas",
         "flow": "Evidence → SHA-256 sealing and custody → timeline → portable bundle verification",
-        "evidence": "https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md"
+        "evidence": "https://github.com/Parsa-Emami/Breachatlas/blob/cb111f138f5210a2de49b6cf090880a221ec5c06/docs/release/USER_GUIDE.md"
       }
     ],
     "reference_links": [
@@ -153,6 +153,49 @@
       "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
       "https://www.gitskins.com/templates/recruiter",
       "https://www.gitskins.com/templates"
+    ],
+    "revision": "4.1",
+    "achievements": [
+      {
+        "label": "KeyHelix — release acceptance",
+        "claim": "The 2026-11-10 C40 record reports 14 Go packages passing both normal and race tests, and 52 npm tests passing.",
+        "url": "https://github.com/Parsa-Emami/Keyhelix/blob/63e9f60294d283b8b4a52770576fa517148670ac/docs/evidence/C40.json"
+      },
+      {
+        "label": "PolicyHelix — recovery and authorization",
+        "claim": "The 2026-11-10 C40 record documents 29 Node checks, Go tests and crash/restart recovery checks.",
+        "url": "https://github.com/Parsa-Emami/Policyhelix/blob/4f7b135ab0429656d91f2b80a76e2a4938ffd5fe/docs/evidence/C40.json"
+      },
+      {
+        "label": "BreachAtlas — release integrity",
+        "claim": "The v1.0.0 C40 record documents installed-release attestation verification and rejection of modified release metadata.",
+        "url": "https://github.com/Parsa-Emami/Breachatlas/blob/cb111f138f5210a2de49b6cf090880a221ec5c06/docs/evidence/C40.json"
+      },
+      {
+        "label": "Demian — load-test engineering",
+        "claim": "The isolated CI suite is designed to exercise 100 concurrent HTTP requests and replay/idempotency checks; this is not a production capacity claim.",
+        "url": "https://github.com/Parsa-Emami/Demian/blob/2d225ecbc12ea20550d2da6f52b982e29cab4d0f/demian/docs/production/PR09_LOAD_SECURITY_ACCEPTANCE.fa.md"
+      }
+    ],
+    "screenshots": [
+      {
+        "project": "MirageMesh",
+        "repo": "Miragemesh",
+        "commit": "b4bd30b23c59f4ec436507b49cff57476f187b6f",
+        "path": "docs/evidence/C40/public-pages.jpg",
+        "local": "miragemesh-public.jpg",
+        "alt": "MirageMesh 0.0.1 public browser workspace; operational engine runs locally",
+        "sha": "068b29630667949acf894ecfa271594016c94349"
+      },
+      {
+        "project": "Demian",
+        "repo": "Demian",
+        "commit": "2d225ecbc12ea20550d2da6f52b982e29cab4d0f",
+        "path": "demian/docs/cafe-walkthrough/desktop-main.png",
+        "local": "demian-world.png",
+        "alt": "Demian documented desktop cafe walkthrough showing the 2D game environment",
+        "sha": "e255ad961346ab55a378da17f744095e556d2308"
+      }
     ]
   }
 }

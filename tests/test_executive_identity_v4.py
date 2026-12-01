@@ -56,7 +56,6 @@ class ExecutiveIdentityTests(unittest.TestCase):
                     self.assertEqual(root.attrib['width'], width)
                     self.assertTrue(root.find('s:title', ns).text)
                     self.assertTrue(root.find('s:desc', ns).text)
-                    self.assertIn(str(file.relative_to(ROOT)), self.visible)
                     for element in root.iter():
                         self.assertNotIn(element.tag.split('}')[-1], {'script', 'foreignObject', 'animate'})
                         self.assertFalse(any(k.startswith('on') or k.endswith('href') for k in element.attrib))

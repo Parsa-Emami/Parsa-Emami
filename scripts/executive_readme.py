@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = 'assets/engineering-identity-v4'
+ASSETS = 'assets/engineering-identity-v4.1'
 
 
 def picture(name, alt, href):
@@ -21,6 +21,16 @@ def badge(url, workflow, label):
             f'({url}/actions/workflows/{workflow}?query=branch%3Amain)')
 
 
+def gallery(items):
+    def source(item):
+        return f'https://github.com/Parsa-Emami/{item["repo"]}/blob/{item["commit"]}/{item["path"]}'
+
+    images = ' '.join(f'<a href="{escape(source(x), quote=True)}"><img src="{ASSETS}/{escape(x["local"], quote=True)}" alt="{escape(x["alt"], quote=True)}" width="48%" align="top"></a>' for x in items)
+    return (f'<p align="center">{images}</p>\n\nHistorical repository captures: '
+            f'[MirageMesh public workspace]({source(items[0])}) · [Demian desktop walkthrough]({source(items[1])}). '
+            'Neither is evidence of current production acceptance.')
+
+
 def render_executive(p, reference):
     cfg = p['readme']
     executive = cfg['executive']
@@ -32,8 +42,7 @@ def render_executive(p, reference):
     for key in selected:
         x = projects[key]
         url = x['url']
-        visual = picture(key, x['name'] + ' — ' + x['category'], url)
-        row = (f'{visual}\n\n**[{x["name"]}]({url})** — *{x["status"]}*. {x["summary"]} '
+        row = (f'- **[{x["name"]}]({url})** — *{x["status"]}*. {x["summary"]} '
                f'[Technical evidence]({x["case_study"]}) · [CI]({url}/actions)')
         if key in cfg['release_tags']:
             tag = cfg['release_tags'][key]
@@ -58,7 +67,9 @@ def render_executive(p, reference):
         'LOCATION': p['person']['location'],
         'AVAILABILITY': cfg['career']['availability'],
         'EXPERIENCE': '\n'.join(f'- **{x["role"]} · {x["company"]}** ({x["start"]}–{x["end"] or "Present"}) — {x["description"]}' for x in p['experience'][:3]),
-        'PROJECTS': '\n\n'.join(rows),
+        'PROJECTS': '\n'.join(rows),
+        'ACHIEVEMENTS': '\n'.join(f'- **{x["label"]}:** {x["claim"]} [Evidence]({x["url"]})' for x in executive['achievements']),
+        'GALLERY': gallery(executive['screenshots']),
         'ARCHITECTURE_IMAGE': picture('architecture', 'Conceptual architecture: verify release evidence, enforce authorization and preserve incident evidence.', p['site']['url'] + 'projects/'),
         'ARCHITECTURES': '\n'.join(f'- **{x["project"]}:** {x["flow"]}. [Architecture evidence]({x["evidence"]})' for x in executive['architecture']),
         'OBSERVATORY': '\n'.join(observatory),

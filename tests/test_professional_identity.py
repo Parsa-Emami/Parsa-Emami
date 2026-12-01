@@ -77,7 +77,7 @@ class ProfessionalIdentityTests(unittest.TestCase):
         self.assertNotIn("Rape2Arsalan", self.visible)
 
     def test_archived_visual_reference_does_not_masquerade_as_current_stats(self):
-        self.assertEqual(self.visible.count("<picture>"), 8)
+        self.assertEqual(self.visible.count("<picture>"), 2)
         archive = self.readme.split("<details>", 1)[1]
         self.assertEqual(archive.count("<picture>"), 10)
         self.assertIn("2026-10-29", archive)
@@ -92,7 +92,7 @@ class ProfessionalIdentityTests(unittest.TestCase):
     def test_all_links_and_accessibility_can_be_checked_offline(self):
         stats = audit(self.readme)
         self.assertGreater(stats["checked_links"], 30)
-        self.assertEqual(stats["image_count"], 18)
+        self.assertEqual(stats["image_count"], 14)
 
     def test_link_checker_rejects_active_and_insecure_links(self):
         for ref in ("javascript:alert(1)", "http://not-https.example/",

@@ -12,15 +12,17 @@
 
 [Résumé]({{RESUME}}) · [Official website — Parsa Emami]({{WEBSITE}}) · [LinkedIn — Parsa Emami]({{LINKEDIN}}) · [GitHub — Parsa-Emami]({{GITHUB}}) · [Email](mailto:{{EMAIL}})
 
-**Focus:** {{POSITIONING}}
-
 Based in {{LOCATION}}. {{AVAILABILITY}}
 
 ## Professional experience & impact
 
 {{EXPERIENCE}}
 
-My enterprise work is confidential; the public products below provide inspectable engineering evidence. No unsupported business metrics or client details are published. [Full career history]({{RESUME}}).
+Enterprise work is confidential. [Full career history]({{RESUME}}).
+
+**Selected public engineering outcomes**
+
+{{ACHIEVEMENTS}}
 
 ## Flagship engineering products
 
@@ -28,19 +30,19 @@ Six selected projects covering security engineering and full-stack delivery. Pub
 
 {{PROJECTS}}
 
+{{GALLERY}}
+
 ## Technical architecture showcase
 
 {{ARCHITECTURE_IMAGE}}
 
-Selected conceptual flows, not product screenshots. Follow the linked documentation for implementation details and limits.
+Conceptual flows; see the linked implementation and release documentation.
 
 {{ARCHITECTURES}}
 
 ## Engineering evidence
 
-- **Source and tests:** inspect the source, reproducible checks and technical evidence linked above.
-- **Release integrity:** inspect published packages and their documented verification steps; artifact claims are distinct from independent trust.
-- **Operational scope:** local workflows, CI acceptance and production readiness are separate.
+Source, tests and release packages are linked above. Local workflows, CI acceptance, independent trust and production readiness are separate.
 
 ## Security & release observatory
 
@@ -51,8 +53,6 @@ Official GitHub Actions badges report individual workflows on the main branch, n
 ## Technical expertise
 
 ### Engineering focus
-
-{{FOCUS}}
 
 {{SKILLS}}
 
@@ -67,8 +67,6 @@ External adoption and independent review are not inferred from stars, commit cou
 {{NOTES}}
 
 ## Career opportunities & contact
-
-{{AVAILABILITY}}
 
 [Explore the portfolio]({{WEBSITE}}) · [Résumé]({{RESUME}}) · [LinkedIn]({{LINKEDIN}}) · [Email](mailto:{{EMAIL}})
 

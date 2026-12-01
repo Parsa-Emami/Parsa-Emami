@@ -2,17 +2,15 @@
 
 **Software Engineer · Security Architect**
 
-<p align="center"><a href="https://parsaaemm.dev/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/hero-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/hero-dark.svg"><img src="assets/engineering-identity-v4/hero-light.svg" alt="Parsa Emami — build with intent, verify with evidence. Official portfolio." width="100%"></picture></a></p>
+<p align="center"><a href="https://parsaaemm.dev/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/hero-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4.1/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/hero-dark.svg"><img src="assets/engineering-identity-v4.1/hero-light.svg" alt="Parsa Emami — build with intent, verify with evidence. Official portfolio." width="100%"></picture></a></p>
 
 ## Professional value proposition
 
-I build maintainable backend systems and security-focused products, connecting application architecture, authorization boundaries and reproducible delivery.
+I build maintainable Laravel and Go systems, with security architecture, authorization boundaries and reproducible releases built into the delivery process.
 
 ## Recruiter quick access
 
 [Résumé](https://parsaaemm.dev/resume/) · [Official website — Parsa Emami](https://parsaaemm.dev/) · [LinkedIn — Parsa Emami](https://www.linkedin.com/in/parsaaemm/) · [GitHub — Parsa-Emami](https://github.com/Parsa-Emami) · [Email](mailto:parsa.emm@gmail.com)
-
-**Focus:** Backend & Full-Stack Engineering · Application Security · Security Architecture
 
 Based in Babol, Iran. Open to English-speaking software and application-security roles, with the Netherlands as a preferred relocation destination; remote, hybrid and on-site considered.
 
@@ -22,51 +20,43 @@ Based in Babol, Iran. Open to English-speaking software and application-security
 - **Cyber Security Architect · Freelance** (2024-03–2025-07) — Security architecture and threat modeling informed by offensive security.
 - **Software Test Engineer · Freelance** (2023-12–2025-01) — Functional, regression and edge-case testing of web applications.
 
-My enterprise work is confidential; the public products below provide inspectable engineering evidence. No unsupported business metrics or client details are published. [Full career history](https://parsaaemm.dev/resume/).
+Enterprise work is confidential. [Full career history](https://parsaaemm.dev/resume/).
+
+**Selected public engineering outcomes**
+
+- **KeyHelix — release acceptance:** The 2026-11-10 C40 record reports 14 Go packages passing both normal and race tests, and 52 npm tests passing. [Evidence](https://github.com/Parsa-Emami/Keyhelix/blob/63e9f60294d283b8b4a52770576fa517148670ac/docs/evidence/C40.json)
+- **PolicyHelix — recovery and authorization:** The 2026-11-10 C40 record documents 29 Node checks, Go tests and crash/restart recovery checks. [Evidence](https://github.com/Parsa-Emami/Policyhelix/blob/4f7b135ab0429656d91f2b80a76e2a4938ffd5fe/docs/evidence/C40.json)
+- **BreachAtlas — release integrity:** The v1.0.0 C40 record documents installed-release attestation verification and rejection of modified release metadata. [Evidence](https://github.com/Parsa-Emami/Breachatlas/blob/cb111f138f5210a2de49b6cf090880a221ec5c06/docs/evidence/C40.json)
+- **Demian — load-test engineering:** The isolated CI suite is designed to exercise 100 concurrent HTTP requests and replay/idempotency checks; this is not a production capacity claim. [Evidence](https://github.com/Parsa-Emami/Demian/blob/2d225ecbc12ea20550d2da6f52b982e29cab4d0f/demian/docs/production/PR09_LOAD_SECURITY_ACCEPTANCE.fa.md)
 
 ## Flagship engineering products
 
 Six selected projects covering security engineering and full-stack delivery. Published tags are not claims of independent audit or production approval.
 
-<a href="https://github.com/Parsa-Emami/Attestara"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/attestara-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/attestara-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/attestara-dark.svg"><img src="assets/engineering-identity-v4/attestara-light.svg" alt="Attestara — Evidence &amp; verification" width="100%"></picture></a>
+- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — *Local CLI + browser viewer*. A local release-evidence CLI that checks manifests, file bytes and SBOMs, evaluates the evidence-presence rule, and assesses signatures against independently configured trust. [Technical evidence](https://parsaaemm.dev/projects/attestara/) · [CI](https://github.com/Parsa-Emami/Attestara/actions) · [v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0)
+- **[KeyHelix](https://github.com/Parsa-Emami/Keyhelix)** — *Local-first workspace · Linux v1 release*. Offline-first secrets and authorization workspace with scoped access, audited reveals and key rotation. The published release targets Linux x86_64. [Technical evidence](https://github.com/Parsa-Emami/Keyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Keyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Keyhelix/releases/tag/v1.0.0)
+- **[PolicyHelix](https://github.com/Parsa-Emami/Policyhelix)** — *Linux v1 release · local authorization engine*. A local-first Go authorization engine and browser workspace for policy simulation, signed bundles, session revocation and fail-closed enforcement. [Technical evidence](https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Policyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Policyhelix/releases/tag/v1.0.0)
+- **[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — *Published v0.0.1 · stable v1 pending*. A local-first security application with a supervised Go engine, isolated decoys, durable offline event spooling and a browser interface for incident replay and triage. [Technical evidence](https://github.com/Parsa-Emami/Miragemesh#full-product-endpoint) · [CI](https://github.com/Parsa-Emami/Miragemesh/actions) · [v0.0.1](https://github.com/Parsa-Emami/Miragemesh/releases/tag/v0.0.1)
+- **[BreachAtlas](https://github.com/Parsa-Emami/Breachatlas)** — *Local DFIR workspace · independent offline verifier*. Seals evidence with SHA-256, records custody, builds timelines and exports portable bundles for independent offline verification. [Technical evidence](https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Breachatlas/actions) · [v1.0.0](https://github.com/Parsa-Emami/Breachatlas/releases/tag/v1.0.0)
+- **[Demian](https://github.com/Parsa-Emami/Demian)** — *Seven single-player games · production acceptance pending*. A café-themed 2D game suite with asynchronous weekly competition and a Laravel backend. Mobile, hosting and character-art acceptance remain separate gates. [Technical evidence](https://github.com/Parsa-Emami/Demian/blob/main/README.fa.md) · [CI](https://github.com/Parsa-Emami/Demian/actions)
 
-**[Attestara](https://github.com/Parsa-Emami/Attestara)** — *Local CLI + browser viewer*. A local release-evidence CLI that checks manifests, file bytes and SBOMs, evaluates the evidence-presence rule, and assesses signatures against independently configured trust. [Technical evidence](https://parsaaemm.dev/projects/attestara/) · [CI](https://github.com/Parsa-Emami/Attestara/actions) · [v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0)
+<p align="center"><a href="https://github.com/Parsa-Emami/Miragemesh/blob/b4bd30b23c59f4ec436507b49cff57476f187b6f/docs/evidence/C40/public-pages.jpg"><img src="assets/engineering-identity-v4.1/miragemesh-public.jpg" alt="MirageMesh 0.0.1 public browser workspace; operational engine runs locally" width="48%" align="top"></a> <a href="https://github.com/Parsa-Emami/Demian/blob/2d225ecbc12ea20550d2da6f52b982e29cab4d0f/demian/docs/cafe-walkthrough/desktop-main.png"><img src="assets/engineering-identity-v4.1/demian-world.png" alt="Demian documented desktop cafe walkthrough showing the 2D game environment" width="48%" align="top"></a></p>
 
-<a href="https://github.com/Parsa-Emami/Keyhelix"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/keyhelix-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/keyhelix-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/keyhelix-dark.svg"><img src="assets/engineering-identity-v4/keyhelix-light.svg" alt="KeyHelix — Secrets and cryptographic authorization" width="100%"></picture></a>
-
-**[KeyHelix](https://github.com/Parsa-Emami/Keyhelix)** — *Local-first workspace · Linux v1 release*. Offline-first secrets and authorization workspace with scoped access, audited reveals and key rotation. The published release targets Linux x86_64. [Technical evidence](https://github.com/Parsa-Emami/Keyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Keyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Keyhelix/releases/tag/v1.0.0)
-
-<a href="https://github.com/Parsa-Emami/Policyhelix"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/policyhelix-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/policyhelix-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/policyhelix-dark.svg"><img src="assets/engineering-identity-v4/policyhelix-light.svg" alt="PolicyHelix — Authorization engineering" width="100%"></picture></a>
-
-**[PolicyHelix](https://github.com/Parsa-Emami/Policyhelix)** — *Linux v1 release · local authorization engine*. A local-first Go authorization engine and browser workspace for policy simulation, signed bundles, session revocation and fail-closed enforcement. [Technical evidence](https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Policyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Policyhelix/releases/tag/v1.0.0)
-
-<a href="https://github.com/Parsa-Emami/Miragemesh"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/miragemesh-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/miragemesh-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/miragemesh-dark.svg"><img src="assets/engineering-identity-v4/miragemesh-light.svg" alt="MirageMesh — Deception &amp; local security" width="100%"></picture></a>
-
-**[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — *Published v0.0.1 · stable v1 pending*. A local-first security application with a supervised Go engine, isolated decoys, durable offline event spooling and a browser interface for incident replay and triage. [Technical evidence](https://github.com/Parsa-Emami/Miragemesh#full-product-endpoint) · [CI](https://github.com/Parsa-Emami/Miragemesh/actions) · [v0.0.1](https://github.com/Parsa-Emami/Miragemesh/releases/tag/v0.0.1)
-
-<a href="https://github.com/Parsa-Emami/Breachatlas"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/breachatlas-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/breachatlas-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/breachatlas-dark.svg"><img src="assets/engineering-identity-v4/breachatlas-light.svg" alt="BreachAtlas — Digital forensics and incident response" width="100%"></picture></a>
-
-**[BreachAtlas](https://github.com/Parsa-Emami/Breachatlas)** — *Local DFIR workspace · independent offline verifier*. Seals evidence with SHA-256, records custody, builds timelines and exports portable bundles for independent offline verification. [Technical evidence](https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Breachatlas/actions) · [v1.0.0](https://github.com/Parsa-Emami/Breachatlas/releases/tag/v1.0.0)
-
-<a href="https://github.com/Parsa-Emami/Demian"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/demian-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/demian-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/demian-dark.svg"><img src="assets/engineering-identity-v4/demian-light.svg" alt="Demian — Mobile-first 2D café games" width="100%"></picture></a>
-
-**[Demian](https://github.com/Parsa-Emami/Demian)** — *Seven single-player games · production acceptance pending*. A café-themed 2D game suite with asynchronous weekly competition and a Laravel backend. Mobile, hosting and character-art acceptance remain separate gates. [Technical evidence](https://github.com/Parsa-Emami/Demian/blob/main/README.fa.md) · [CI](https://github.com/Parsa-Emami/Demian/actions)
+Historical repository captures: [MirageMesh public workspace](https://github.com/Parsa-Emami/Miragemesh/blob/b4bd30b23c59f4ec436507b49cff57476f187b6f/docs/evidence/C40/public-pages.jpg) · [Demian desktop walkthrough](https://github.com/Parsa-Emami/Demian/blob/2d225ecbc12ea20550d2da6f52b982e29cab4d0f/demian/docs/cafe-walkthrough/desktop-main.png). Neither is evidence of current production acceptance.
 
 ## Technical architecture showcase
 
-<a href="https://parsaaemm.dev/projects/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/architecture-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4/architecture-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4/architecture-dark.svg"><img src="assets/engineering-identity-v4/architecture-light.svg" alt="Conceptual architecture: verify release evidence, enforce authorization and preserve incident evidence." width="100%"></picture></a>
+<a href="https://parsaaemm.dev/projects/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/architecture-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4.1/architecture-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/architecture-dark.svg"><img src="assets/engineering-identity-v4.1/architecture-light.svg" alt="Conceptual architecture: verify release evidence, enforce authorization and preserve incident evidence." width="100%"></picture></a>
 
-Selected conceptual flows, not product screenshots. Follow the linked documentation for implementation details and limits.
+Conceptual flows; see the linked implementation and release documentation.
 
-- **Attestara:** Artifact → digest and manifest checks → signature and trust evaluation → release passport. [Architecture evidence](https://parsaaemm.dev/projects/attestara/)
-- **PolicyHelix:** Request → policy evaluation → scoped upstream decision → revocation and audit. [Architecture evidence](https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md)
-- **BreachAtlas:** Evidence → SHA-256 sealing and custody → timeline → portable bundle verification. [Architecture evidence](https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md)
+- **Attestara:** Artifact → digest, manifest and SBOM checks → independently configured trust evaluation → release passport. [Architecture evidence](https://github.com/Parsa-Emami/Attestara/blob/4d93841e2a6b68b2082377cd2bc6cd9c71a21aea/docs/release/ARTIFACTS.md)
+- **PolicyHelix:** Request → policy evaluation → scoped upstream decision → revocation and audit. [Architecture evidence](https://github.com/Parsa-Emami/Policyhelix/blob/4f7b135ab0429656d91f2b80a76e2a4938ffd5fe/docs/release/USER_GUIDE.md)
+- **BreachAtlas:** Evidence → SHA-256 sealing and custody → timeline → portable bundle verification. [Architecture evidence](https://github.com/Parsa-Emami/Breachatlas/blob/cb111f138f5210a2de49b6cf090880a221ec5c06/docs/release/USER_GUIDE.md)
 
 ## Engineering evidence
 
-- **Source and tests:** inspect the source, reproducible checks and technical evidence linked above.
-- **Release integrity:** inspect published packages and their documented verification steps; artifact claims are distinct from independent trust.
-- **Operational scope:** local workflows, CI acceptance and production readiness are separate.
+Source, tests and release packages are linked above. Local workflows, CI acceptance, independent trust and production readiness are separate.
 
 ## Security & release observatory
 
@@ -85,10 +75,6 @@ Official GitHub Actions badges report individual workflows on the main branch, n
 
 ### Engineering focus
 
-- **Backend & full-stack:** Laravel/PHP, Go and JavaScript; APIs, testing and maintainable delivery.
-- **Security engineering:** authorization boundaries, secret lifecycle, incident evidence and supply-chain verification.
-- **Evidence first:** documented scope, reproducible checks and clearly identified release limits.
-
 - **Application engineering:** PHP / Laravel · JavaScript / TypeScript · Application architecture · Regression protection
 - **Security:** Security architecture · Threat modeling · Red team perspective · Authorization boundaries
 - **Product craft:** Responsive / RTL interfaces · Interaction states · System design · Information hierarchy
@@ -106,8 +92,6 @@ External adoption and independent review are not inferred from stars, commit cou
 - [Understand before replacing.](https://parsaaemm.dev/writing/refactoring-legacy-laravel-safely/) — Engineering practice
 
 ## Career opportunities & contact
-
-Open to English-speaking software and application-security roles, with the Netherlands as a preferred relocation destination; remote, hybrid and on-site considered.
 
 [Explore the portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/) · [Email](mailto:parsa.emm@gmail.com)
 
