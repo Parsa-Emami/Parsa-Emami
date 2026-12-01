@@ -4,7 +4,7 @@ Software Engineer · Security Architect
 
 I build considered software. Then question the assumptions holding it together.
 
-Open to international roles, relocation & selected collaborations.
+Currently working as a Software Engineer; technical exchange and professional collaboration.
 
 ## A point of view
 
