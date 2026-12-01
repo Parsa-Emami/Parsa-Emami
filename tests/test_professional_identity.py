@@ -70,7 +70,10 @@ class ProfessionalIdentityTests(unittest.TestCase):
         self.assertIn("# Parsa Emami · پارسا امامی", self.visible)
         self.assertIn("Software Engineer · Security Architect", self.visible)
         self.assertIn("Netherlands", self.visible)
-        self.assertIn("remote, hybrid and on-site", self.visible)
+        self.assertIn("Currently working as a Software Engineer.", self.visible)
+        self.assertIn("technical exchange and professional relationships", self.visible)
+        self.assertNotIn("Open to English-speaking software", self.visible)
+        self.assertNotIn("Open to Work", self.visible)
         for url in ("https://parsaaemm.dev/", "https://github.com/Parsa-Emami",
                     "https://www.linkedin.com/in/parsaaemm/"):
             self.assertIn(url, self.visible)

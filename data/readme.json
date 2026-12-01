@@ -99,7 +99,7 @@
   ],
   "career": {
     "positioning": "Backend & Full-Stack Software Engineering · Application Security",
-    "availability": "Open to English-speaking software and application-security roles, with the Netherlands as a preferred relocation destination; remote, hybrid and on-site considered.",
+    "availability": "Currently working as a Software Engineer. I value technical exchange and professional relationships with engineering teams in the Netherlands and across Europe.",
     "focus": [
       "**Backend & full-stack:** Laravel/PHP, Go and JavaScript; APIs, testing and maintainable delivery.",
       "**Security engineering:** authorization boundaries, secret lifecycle, incident evidence and supply-chain verification.",
@@ -114,7 +114,7 @@
     "breachatlas": "v1.0.0"
   },
   "executive": {
-    "value": "I build maintainable Laravel and Go systems, with security architecture, authorization boundaries and reproducible releases built into the delivery process.",
+    "value": "I build maintainable backend and full-stack systems with PHP/Laravel and Go, integrating application security, authorization boundaries and reproducible release evidence into software delivery. My public engineering work demonstrates how I reason about architecture, test failure paths and communicate trade-offs.",
     "positioning": "Backend / Full-Stack Engineering · Application Security",
     "workflows": {
       "attestara": "release-gate.yml",

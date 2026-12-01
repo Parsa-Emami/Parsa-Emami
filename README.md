@@ -6,13 +6,13 @@
 
 ## Professional value proposition
 
-I build maintainable Laravel and Go systems, with security architecture, authorization boundaries and reproducible releases built into the delivery process.
+I build maintainable backend and full-stack systems with PHP/Laravel and Go, integrating application security, authorization boundaries and reproducible release evidence into software delivery. My public engineering work demonstrates how I reason about architecture, test failure paths and communicate trade-offs.
 
 ## Recruiter quick access
 
 [Résumé](https://parsaaemm.dev/resume/) · [Official website — Parsa Emami](https://parsaaemm.dev/) · [LinkedIn — Parsa Emami](https://www.linkedin.com/in/parsaaemm/) · [GitHub — Parsa-Emami](https://github.com/Parsa-Emami) · [Email](mailto:parsa.emm@gmail.com)
 
-Based in Babol, Iran. Open to English-speaking software and application-security roles, with the Netherlands as a preferred relocation destination; remote, hybrid and on-site considered.
+Based in Babol, Iran. Currently working as a Software Engineer. I value technical exchange and professional relationships with engineering teams in the Netherlands and across Europe.
 
 ## Professional experience & impact
 
