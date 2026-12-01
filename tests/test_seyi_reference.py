@@ -37,7 +37,8 @@ class SeyiReference(unittest.TestCase):
         self.assertEqual(self.document, (ROOT / 'README.md').read_text())
         links = [a['href'] for tag, a in Elements(self.document).items if tag == 'a']
         self.assertEqual(links[0], self.profile["site"]["url"])
-        self.assertEqual([links[i] for i in [1, 2, 3, 4, 6, 7]], [item['url'] for item in self.snapshot['projects']])
+        archive_links = [a['href'] for tag, a in Elements(self.document.split('<details>', 1)[1]).items if tag == 'a']
+        self.assertEqual([archive_links[i] for i in [0, 1, 2, 3, 5, 6]], [item['url'] for item in self.snapshot['projects']])
         self.assertIn('cached reference', self.document)
         self.assertIn('not live GitHub totals', self.document)
         self.assertIn('2026-10-29', self.document)
@@ -65,7 +66,7 @@ class SeyiReference(unittest.TestCase):
         self.assertIn(f'[Official website — Parsa Emami]({self.profile["site"]["url"]})', visible)
         self.assertIn('[LinkedIn — Parsa Emami](https://www.linkedin.com/in/parsaaemm/)', visible)
         self.assertIn('[GitHub — Parsa-Emami](https://github.com/Parsa-Emami)', visible)
-        for project in self.profile['projects'][:3]:
+        for project in (item for item in self.profile['projects'] if item['id'] in self.profile['readme']['featured_project_ids']):
             self.assertIn(f'[{project["name"]}]({project["url"]})', visible)
 
     def test_markup_and_all_mobile_fallback_assets_are_valid(self):
@@ -78,7 +79,7 @@ class SeyiReference(unittest.TestCase):
                 if key in attrs:
                     self.assertFalse(urlsplit(attrs[key]).scheme)
                     self.assertTrue((ROOT / attrs[key]).is_file(), attrs[key])
-        self.assertEqual(len(re.findall('<picture>', self.document)), 11)
+        self.assertEqual(len(re.findall('<picture>', self.document)), 12)
         self.assertNotIn('prefers-color-scheme', self.document)
         with Image.open(ROOT / 'assets/seyi-editorial/hero-desktop.jpg') as hero:
             self.assertEqual(hero.size, (1363, 830))

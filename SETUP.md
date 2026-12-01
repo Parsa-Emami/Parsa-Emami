@@ -91,3 +91,9 @@ non-executable markup offline. It does not assert external HTTP availability.
 Account-level Name, Bio, Website and pinned repositories are separate settings
 and require owner UI access. See
 [Phase 02 account-side acceptance](docs/PHASE_02_GITHUB_IDENTITY.md).
+
+## Engineering Identity V3
+
+The primary README now uses an original hybrid editorial / recruiter / evidence-first layout inspired by GitSkins Kinetic Editorial, Recruiter-ready, OSS Builder and Open-Source Proof. No premium export, third-party tracking widget or remote image dependency is used. The original attributed Seyi visuals remain in the historical archive. The new passive SVG hero has desktop and mobile variants in `assets/engineering-identity-v3/`; it links to the canonical portfolio. The six selected projects, release tags and career focus live in `data/readme.json`; verify release links against GitHub before changing tags. CI links open live workflow histories rather than asserting an aggregate green status. Neither a published tag nor a passing workflow is an independent audit or production approval. The website generator remains unchanged. Run the existing build and test commands after editing.
+
+The portfolio index has a dedicated desktop and mobile SVG. It is editorial artwork, not a live dashboard; when the curated project selection changes, update both variants and the alternative text. The SVGs contain no JavaScript or external dependencies.

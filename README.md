@@ -8,14 +8,20 @@ I build Laravel backend systems and local-first open-source security tools. My w
 
 Based in Babol, Iran. Open to English-speaking software and application-security roles, with the Netherlands as a preferred relocation destination; remote, hybrid and on-site considered.
 
-## Selected engineering work
+<p align="center"><a href="https://parsaaemm.dev/"><picture><source media="(max-width: 640px)" srcset="assets/engineering-identity-v3/hero-mobile.svg"><img src="assets/engineering-identity-v3/hero.svg" alt="Engineering Identity V3 — build with intent, verify with evidence. Open the official portfolio." width="100%" align="top"></picture></a></p>
 
-- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — *Local CLI + browser viewer*. A local release-evidence CLI that checks manifests, file bytes and SBOMs, evaluates the evidence-presence rule, and assesses signatures against independently configured trust. [Technical evidence](https://parsaaemm.dev/projects/attestara/)
-- **[KeyHelix](https://github.com/Parsa-Emami/Keyhelix)** — *Local-first workspace · Linux v1 release*. Offline-first secrets and authorization workspace with scoped access, audited reveals and key rotation. The published release targets Linux x86_64. [Technical evidence](https://github.com/Parsa-Emami/Keyhelix/blob/main/docs/release/USER_GUIDE.md)
-- **[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — *Local workflow · v1 gate pending*. A local-first security application with a supervised Go engine, isolated decoys, durable offline event spooling and a browser interface for incident replay and triage. [Technical evidence](https://github.com/Parsa-Emami/Miragemesh#full-product-endpoint)
-- **[BreachAtlas](https://github.com/Parsa-Emami/Breachatlas)** — *Local DFIR workspace · independent offline verifier*. Seals evidence with SHA-256, records custody, builds timelines and exports portable bundles for independent offline verification. [Technical evidence](https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md)
-- **[Demian](https://github.com/Parsa-Emami/Demian)** — *Seven single-player games · production acceptance pending*. A café-themed 2D game suite with asynchronous weekly competition and a Laravel backend. Mobile, hosting and character-art acceptance remain separate gates. [Technical evidence](https://github.com/Parsa-Emami/Demian/blob/main/README.fa.md)
-- **[RiskWeft](https://github.com/Parsa-Emami/Riskweft)** — *Web foundation · in development*. A local-first web foundation with a roadmap browser and bounded JSON structure preview. The complete model-to-threat workflow is still being developed. [Technical evidence](https://parsaaemm.dev/projects/riskweft/)
+## Engineering portfolio
+
+**Security products, reliable backends and reproducible delivery.** Each project links to its actual source, technical evidence, and current GitHub Actions history. Published tags are not claims of independent audit or production approval.
+
+<p align="center"><a href="https://github.com/Parsa-Emami?tab=repositories"><picture><source media="(max-width: 640px)" srcset="assets/engineering-identity-v3/portfolio-mobile.svg"><img src="assets/engineering-identity-v3/portfolio.svg" alt="Six selected products: Attestara, KeyHelix, PolicyHelix, MirageMesh, BreachAtlas and Demian. Browse public repositories." width="100%" align="top"></picture></a></p>
+
+- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — *Local CLI + browser viewer*. A local release-evidence CLI that checks manifests, file bytes and SBOMs, evaluates the evidence-presence rule, and assesses signatures against independently configured trust. [Technical evidence](https://parsaaemm.dev/projects/attestara/) · [CI](https://github.com/Parsa-Emami/Attestara/actions) · [v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0)
+- **[KeyHelix](https://github.com/Parsa-Emami/Keyhelix)** — *Local-first workspace · Linux v1 release*. Offline-first secrets and authorization workspace with scoped access, audited reveals and key rotation. The published release targets Linux x86_64. [Technical evidence](https://github.com/Parsa-Emami/Keyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Keyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Keyhelix/releases/tag/v1.0.0)
+- **[PolicyHelix](https://github.com/Parsa-Emami/Policyhelix)** — *Linux v1 release · local authorization engine*. A local-first Go authorization engine and browser workspace for policy simulation, signed bundles, session revocation and fail-closed enforcement. [Technical evidence](https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Policyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Policyhelix/releases/tag/v1.0.0)
+- **[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — *Published v0.0.1 · stable v1 pending*. A local-first security application with a supervised Go engine, isolated decoys, durable offline event spooling and a browser interface for incident replay and triage. [Technical evidence](https://github.com/Parsa-Emami/Miragemesh#full-product-endpoint) · [CI](https://github.com/Parsa-Emami/Miragemesh/actions) · [v0.0.1](https://github.com/Parsa-Emami/Miragemesh/releases/tag/v0.0.1)
+- **[BreachAtlas](https://github.com/Parsa-Emami/Breachatlas)** — *Local DFIR workspace · independent offline verifier*. Seals evidence with SHA-256, records custody, builds timelines and exports portable bundles for independent offline verification. [Technical evidence](https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Breachatlas/actions) · [v1.0.0](https://github.com/Parsa-Emami/Breachatlas/releases/tag/v1.0.0)
+- **[Demian](https://github.com/Parsa-Emami/Demian)** — *Seven single-player games · production acceptance pending*. A café-themed 2D game suite with asynchronous weekly competition and a Laravel backend. Mobile, hosting and character-art acceptance remain separate gates. [Technical evidence](https://github.com/Parsa-Emami/Demian/blob/main/README.fa.md) · [CI](https://github.com/Parsa-Emami/Demian/actions)
 
 ### Engineering focus
 
@@ -23,7 +29,17 @@ Based in Babol, Iran. Open to English-speaking software and application-security
 - **Security engineering:** authorization boundaries, secret lifecycle, incident evidence and supply-chain verification.
 - **Evidence first:** documented scope, reproducible checks and clearly identified release limits.
 
-<p align="center"><a href="https://parsaaemm.dev/"><picture><source media="(max-width: 640px)" srcset="assets/seyi-editorial/hero-mobile.svg"><img src="assets/seyi-editorial/hero-desktop.jpg" alt="Parsa Emami — software engineer and security architect. Open the official portfolio." width="100%" align="top"></picture></a></p>
+## Technical writing
+
+- [An agent needs a boundary.](https://parsaaemm.dev/writing/ai-security-architecture/) — Security architecture
+- [Context is part of the contract.](https://parsaaemm.dev/writing/laravel-tenant-isolation/) — Application architecture
+- [Understand before replacing.](https://parsaaemm.dev/writing/refactoring-legacy-laravel-safely/) — Engineering practice
+
+## Work with me
+
+Backend and full-stack engineering · Application security · Open-source collaboration.
+
+[Explore the portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [All repositories](https://github.com/Parsa-Emami?tab=repositories) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/)
 
 <details>
 <summary>Archived editorial artwork (2026-10-29) & design credits</summary>

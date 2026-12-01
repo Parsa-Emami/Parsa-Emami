@@ -26,6 +26,8 @@ def card(name, alt, href):
 
 
 def render(p, contrib):
+    if p.get('readme', {}).get('presentation') == 'engineering-identity-v3':
+        return render_hybrid(p)
     if p.get('readme', {}).get('presentation') == 'seyi-editorial-reference':
         return render_reference(p)
     base = p['site']['url']
@@ -116,6 +118,37 @@ def render_reference(p):
     out.append(f'This README adapts the appearance and project order of the linked GitSkins reference captured on {data["captured_on"]}. Featured projects may differ from that snapshot. Its displayed repository and follower totals are cached reference values, not live GitHub totals; project star figures may be updated separately. The appearance stays dark in both GitHub themes. Project images open their repositories; the hero opens the official portfolio. GitHub README images do not run the original video, scrolling, hover, clock or clipboard scripts.\n')
     out.append(' · '.join(f'[{credit["label"]}]({credit["url"]})' for credit in data['credits'])+'\n\nOpen Sauce typography by Alfredo Marco Pradil / Creative Sauce, SIL Open Font License 1.1. See [source and asset notices](NOTICE.md) and [build instructions](SETUP.md).\n\n</details>\n')
     return '\n'.join(out)
+
+
+def render_hybrid(p):
+    reference = render_reference(p)
+    prefix, rest = reference.split('## Selected engineering work', 1)
+    archive = '<details>' + rest.split('<details>', 1)[1]
+    projects = {entry['id']: entry for entry in p['projects']}
+    tags = p['readme']['release_tags']
+    rows = []
+    for key in p['readme']['featured_project_ids']:
+        project = projects[key]
+        url = project['url']
+        row = (f'- **[{project["name"]}]({url})** — *{project["status"]}*. '
+               f'{project["summary"]} [Technical evidence]({project["case_study"]})'
+               f' · [CI]({url}/actions)')
+        if key in tags:
+            tag = tags[key]
+            row += f' · [{tag}]({url}/releases/tag/{tag})'
+        rows.append(row)
+    header = "<p align=\"center\"><a href=\"https://parsaaemm.dev/\"><picture><source media=\"(max-width: 640px)\" srcset=\"assets/engineering-identity-v3/hero-mobile.svg\"><img src=\"assets/engineering-identity-v3/hero.svg\" alt=\"Engineering Identity V3 — build with intent, verify with evidence. Open the official portfolio.\" width=\"100%\" align=\"top\"></picture></a></p>"
+    lanes = "## Engineering portfolio\n\n**Security products, reliable backends and reproducible delivery.** Each project links to its actual source, technical evidence, and current GitHub Actions history. Published tags are not claims of independent audit or production approval.\n\n"
+    portfolio = "<p align=\"center\"><a href=\"https://github.com/Parsa-Emami?tab=repositories\"><picture><source media=\"(max-width: 640px)\" srcset=\"assets/engineering-identity-v3/portfolio-mobile.svg\"><img src=\"assets/engineering-identity-v3/portfolio.svg\" alt=\"Six selected products: Attestara, KeyHelix, PolicyHelix, MirageMesh, BreachAtlas and Demian. Browse public repositories.\" width=\"100%\" align=\"top\"></picture></a></p>"
+    links = {item['id']: item['href'] for item in p['links']}
+    focus = '### Engineering focus\n\n' + '\n'.join('- ' + item for item in p['readme']['career']['focus'])
+    writing = '\n\n## Technical writing\n\n' + '\n'.join(
+        f'- [{note["title"]}]({note["url"]}) — {note["category"]}' for note in p['notes'])
+    contact = ('\n\n## Work with me\n\n'
+               'Backend and full-stack engineering · Application security · Open-source collaboration.\n\n'
+               f'[Explore the portfolio]({p["site"]["url"]}) · [Résumé]({p["professional"]["resume"]}) · '
+               f'[All repositories]({links["github"]}?tab=repositories) · [LinkedIn]({links["linkedin"]})\n\n')
+    return prefix + header + '\n\n' + lanes + portfolio + '\n\n' + '\n'.join(rows) + '\n\n' + focus + writing + contact + archive
 
 
 def build():

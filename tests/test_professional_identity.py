@@ -12,7 +12,7 @@ from build_readme import render
 from lib import content
 from verify_profile_links import ProfileLinkError, audit, validate_link
 
-EXPECTED = ["attestara", "keyhelix", "miragemesh", "breachatlas", "demian", "riskweft"]
+EXPECTED = ["attestara", "keyhelix", "policyhelix", "miragemesh", "breachatlas", "demian"]
 
 
 class ProfessionalIdentityTests(unittest.TestCase):
@@ -51,7 +51,11 @@ class ProfessionalIdentityTests(unittest.TestCase):
         self.assertIn("Seven single-player games", self.visible)
         self.assertIn("production acceptance pending", self.visible)
         self.assertIn("character-art acceptance remain separate gates", self.visible)
-        self.assertIn("complete model-to-threat workflow is still being developed", self.visible)
+        self.assertIn("Published v0.0.1 · stable v1 pending", self.visible)
+        self.assertIn("Linux v1 release · local authorization engine", self.visible)
+        self.assertIn("not claims of independent audit or production approval", self.visible)
+        self.assertEqual(self.visible.count("[CI]("), 6)
+        self.assertEqual(self.visible.count("/releases/tag/"), 5)
         self.assertIn("The published release targets Linux x86_64", self.visible)
 
     def test_public_profile_does_not_mutate_personal_site(self):
@@ -73,7 +77,7 @@ class ProfessionalIdentityTests(unittest.TestCase):
         self.assertNotIn("Rape2Arsalan", self.visible)
 
     def test_archived_visual_reference_does_not_masquerade_as_current_stats(self):
-        self.assertEqual(self.visible.count("<picture>"), 1)
+        self.assertEqual(self.visible.count("<picture>"), 2)
         archive = self.readme.split("<details>", 1)[1]
         self.assertEqual(archive.count("<picture>"), 10)
         self.assertIn("2026-10-29", archive)
@@ -88,7 +92,7 @@ class ProfessionalIdentityTests(unittest.TestCase):
     def test_all_links_and_accessibility_can_be_checked_offline(self):
         stats = audit(self.readme)
         self.assertGreater(stats["checked_links"], 30)
-        self.assertEqual(stats["image_count"], 11)
+        self.assertEqual(stats["image_count"], 12)
 
     def test_link_checker_rejects_active_and_insecure_links(self):
         for ref in ("javascript:alert(1)", "http://not-https.example/",
@@ -105,7 +109,7 @@ class ProfessionalIdentityTests(unittest.TestCase):
 
     def test_only_repository_owned_sources_are_needed_for_build(self):
         settings = json.loads((ROOT / "data/readme.json").read_text(encoding="utf-8"))
-        self.assertEqual(settings["presentation"], "seyi-editorial-reference")
+        self.assertEqual(settings["presentation"], "engineering-identity-v3")
         self.assertEqual(settings["snapshot"], "data/seyi-reference.json")
         self.assertTrue((ROOT / "scripts/build_readme.py").exists())
         self.assertTrue((ROOT / "NOTICE.md").exists())

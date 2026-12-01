@@ -1,6 +1,6 @@
 {
   "reference": "https://www.gitskins.com/portfolio-templates/seyi-editorial/standalone/?username=Parsa-Emami",
-  "presentation": "seyi-editorial-reference",
+  "presentation": "engineering-identity-v3",
   "snapshot": "data/seyi-reference.json",
   "themes": {
     "light": {
@@ -29,10 +29,10 @@
       "id": "miragemesh",
       "name": "MirageMesh",
       "category": "Deception & local security",
-      "status": "Local workflow · v1 gate pending",
+      "status": "Published v0.0.1 · stable v1 pending",
       "title": "A local security workflow, from sensor to incident.",
       "summary": "A local-first security application with a supervised Go engine, isolated decoys, durable offline event spooling and a browser interface for incident replay and triage.",
-      "scope": "The reference workflow is verified on Ubuntu 24.04 Linux amd64. Other hosts require their own workflow evidence; the complete OSS v1 gate is pending.",
+      "scope": "The published v0.0.1 targets Linux amd64. Stable v1 and wider platform acceptance remain separate.",
       "url": "https://github.com/Parsa-Emami/Miragemesh",
       "case_study": "https://github.com/Parsa-Emami/Miragemesh#full-product-endpoint",
       "kind": "Personal open source"
@@ -72,6 +72,18 @@
       "case_study": "https://github.com/Parsa-Emami/Demian/blob/main/README.fa.md",
       "kind": "Personal project",
       "title": "Build mobile-first café games with server-authoritative competition."
+    },
+    {
+      "id": "policyhelix",
+      "name": "PolicyHelix",
+      "category": "Authorization engineering",
+      "status": "Linux v1 release · local authorization engine",
+      "title": "Make authorization decisions inspectable.",
+      "summary": "A local-first Go authorization engine and browser workspace for policy simulation, signed bundles, session revocation and fail-closed enforcement.",
+      "scope": "The documented reference workflow uses owned synthetic upstreams and loopback services.",
+      "url": "https://github.com/Parsa-Emami/Policyhelix",
+      "case_study": "https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md",
+      "kind": "Personal open source"
     }
   ],
   "explorations": [
@@ -80,10 +92,10 @@
   "featured_project_ids": [
     "attestara",
     "keyhelix",
+    "policyhelix",
     "miragemesh",
     "breachatlas",
-    "demian",
-    "riskweft"
+    "demian"
   ],
   "career": {
     "positioning": "Backend & Full-Stack Software Engineering · Application Security",
@@ -93,5 +105,12 @@
       "**Security engineering:** authorization boundaries, secret lifecycle, incident evidence and supply-chain verification.",
       "**Evidence first:** documented scope, reproducible checks and clearly identified release limits."
     ]
+  },
+  "release_tags": {
+    "attestara": "v1.0.0",
+    "keyhelix": "v1.0.0",
+    "policyhelix": "v1.0.0",
+    "miragemesh": "v0.0.1",
+    "breachatlas": "v1.0.0"
   }
 }
