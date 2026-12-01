@@ -81,6 +81,25 @@ Official GitHub Actions badges report individual workflows on the main branch, n
 - **Security:** Security architecture · Threat modeling · Red team perspective · Authorization boundaries
 - **Product craft:** Responsive / RTL interfaces · Interaction states · System design · Information hierarchy
 
+## Engineering specialties and public evidence
+
+My work connects software engineering, backend architecture and application security. The following examples distinguish released software from development foundations and local experiments.
+
+| Area | Public engineering evidence |
+| --- | --- |
+| Software supply chain security | [Attestara](https://github.com/Parsa-Emami/Attestara) — release evidence, SBOM validation and configurable signer trust |
+| Authorization and API security | [PolicyHelix](https://github.com/Parsa-Emami/Policyhelix) — policy evaluation; [AuthZProof](https://github.com/Parsa-Emami/AuthZProof) — offline authorization regression evidence, development foundation |
+| Cryptography and key management | [KeyHelix](https://github.com/Parsa-Emami/Keyhelix) — scoped secrets access and key rotation |
+| Digital forensics and incident response | [BreachAtlas](https://github.com/Parsa-Emami/Breachatlas) — evidence integrity, custody and offline verification |
+| Security architecture and deception | [MirageMesh](https://github.com/Parsa-Emami/Miragemesh) — isolated decoys and incident evidence |
+| Backend engineering with PHP and Laravel | [Laravel tenant isolation](https://parsaaemm.dev/writing/laravel-tenant-isolation/) and [legacy refactoring](https://parsaaemm.dev/writing/refactoring-legacy-laravel-safely/) |
+| AI agent security | [AgentActionProof](https://github.com/Parsa-Emami/agent-action-proof) — local proof of concept for recorded tool decisions |
+| Resilience and observability | [RecoverInvariant](https://github.com/Parsa-Emami/recover-invariant) and [TelemetryCanary](https://github.com/Parsa-Emami/telemetry-canary) — local proofs of concept |
+| Full-stack product engineering | [Demian](https://github.com/Parsa-Emami/Demian) — browser games and Laravel backend; production acceptance pending |
+| Data engineering exploration | [FlowWeft](https://github.com/Parsa-Emami/Flowweft) — web foundation; domain workflow pending |
+
+[About Parsa Emami](https://parsaaemm.dev/about/) · [درباره پارسا امامی](https://parsaaemm.dev/fa/) · [Technical writing](https://parsaaemm.dev/writing/)
+
 ## Open source contributions
 
 I maintain public repositories and publish source, documentation and release evidence. [Browse public repositories](https://github.com/Parsa-Emami?tab=repositories) · [Contribution activity](https://github.com/Parsa-Emami#contribution-activity) · [Search merged external pull requests](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AParsa-Emami+-user%3AParsa-Emami).
