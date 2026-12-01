@@ -1,6 +1,6 @@
 {
   "reference": "https://www.gitskins.com/portfolio-templates/seyi-editorial/standalone/?username=Parsa-Emami",
-  "presentation": "engineering-identity-v3",
+  "presentation": "executive-engineering-identity-v4",
   "snapshot": "data/seyi-reference.json",
   "themes": {
     "light": {
@@ -112,5 +112,47 @@
     "policyhelix": "v1.0.0",
     "miragemesh": "v0.0.1",
     "breachatlas": "v1.0.0"
+  },
+  "executive": {
+    "value": "I build maintainable backend systems and security-focused products, connecting application architecture, authorization boundaries and reproducible delivery.",
+    "positioning": "Backend & Full-Stack Engineering · Application Security · Security Architecture",
+    "workflows": {
+      "attestara": "release-gate.yml",
+      "keyhelix": "release-gate.yml",
+      "policyhelix": "release-gate.yml",
+      "miragemesh": "release-gate.yml",
+      "breachatlas": "release-gate.yml",
+      "demian": "pr09-100-client-security-ci.yml"
+    },
+    "security_workflows": {
+      "attestara": "scorecard.yml",
+      "keyhelix": "scorecard.yml",
+      "policyhelix": "scorecard.yml",
+      "miragemesh": "scorecard.yml",
+      "breachatlas": "scorecard.yml"
+    },
+    "architecture": [
+      {
+        "project": "Attestara",
+        "flow": "Artifact → digest and manifest checks → signature and trust evaluation → release passport",
+        "evidence": "https://parsaaemm.dev/projects/attestara/"
+      },
+      {
+        "project": "PolicyHelix",
+        "flow": "Request → policy evaluation → scoped upstream decision → revocation and audit",
+        "evidence": "https://github.com/Parsa-Emami/Policyhelix/blob/main/docs/release/USER_GUIDE.md"
+      },
+      {
+        "project": "BreachAtlas",
+        "flow": "Evidence → SHA-256 sealing and custody → timeline → portable bundle verification",
+        "evidence": "https://github.com/Parsa-Emami/Breachatlas/blob/main/docs/release/USER_GUIDE.md"
+      }
+    ],
+    "reference_links": [
+      "https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume",
+      "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github",
+      "https://www.gitskins.com/templates/recruiter",
+      "https://www.gitskins.com/templates"
+    ]
   }
 }

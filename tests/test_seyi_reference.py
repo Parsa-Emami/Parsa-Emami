@@ -79,8 +79,8 @@ class SeyiReference(unittest.TestCase):
                 if key in attrs:
                     self.assertFalse(urlsplit(attrs[key]).scheme)
                     self.assertTrue((ROOT / attrs[key]).is_file(), attrs[key])
-        self.assertEqual(len(re.findall('<picture>', self.document)), 12)
-        self.assertNotIn('prefers-color-scheme', self.document)
+        self.assertEqual(len(re.findall('<picture>', self.document)), 18)
+        self.assertNotIn('prefers-color-scheme', self.document.split('<details>', 1)[1])
         with Image.open(ROOT / 'assets/seyi-editorial/hero-desktop.jpg') as hero:
             self.assertEqual(hero.size, (1363, 830))
 

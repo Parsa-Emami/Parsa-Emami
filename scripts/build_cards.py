@@ -207,7 +207,7 @@ def mobile_contact(theme, p):
 
 def build():
     p = C.load_readme_profile()
-    if p.get('readme', {}).get('presentation') in ('seyi-editorial-reference', 'engineering-identity-v3'):
+    if p.get('readme', {}).get('presentation') in ('seyi-editorial-reference', 'engineering-identity-v3', 'executive-engineering-identity-v4'):
         import build_seyi
         build_seyi.build()
     OUT.mkdir(parents=True, exist_ok=True)

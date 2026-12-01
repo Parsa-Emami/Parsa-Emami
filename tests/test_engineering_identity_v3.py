@@ -32,6 +32,7 @@ class EngineeringIdentityV3Tests(unittest.TestCase):
 
     def test_release_and_ci_evidence_is_not_a_certification_claim(self):
         profile = content.load_readme_profile()
+        profile['readme']['presentation'] = 'engineering-identity-v3'
         visible = render(profile, {}).split('<details>', 1)[0]
         self.assertEqual(visible.count('[CI]('), 6)
         self.assertEqual(visible.count('/releases/tag/'), 5)

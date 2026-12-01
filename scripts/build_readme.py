@@ -26,6 +26,9 @@ def card(name, alt, href):
 
 
 def render(p, contrib):
+    if p.get('readme', {}).get('presentation') == 'executive-engineering-identity-v4':
+        from executive_readme import render_executive
+        return render_executive(p, render_reference(p))
     if p.get('readme', {}).get('presentation') == 'engineering-identity-v3':
         return render_hybrid(p)
     if p.get('readme', {}).get('presentation') == 'seyi-editorial-reference':
