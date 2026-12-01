@@ -40,7 +40,7 @@ def main():
         lines.extend([f"## {item['name']}", "", f"![{item['caption']}]({item['file']})", "",
                       f"{item['caption']} [Source run](https://github.com/Parsa-Emami/{item['repo']}/actions/runs/{item['run_id']})",
                       f"Source SHA: `{item['head']}` · image SHA-256: `{item['sha256']}`", ""])
-    (target / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (target / "README.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()
