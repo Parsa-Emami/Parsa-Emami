@@ -1,0 +1,46 @@
+[
+  {
+    "name": "KeyHelix",
+    "repo": "Keyhelix",
+    "file": "keyhelix-vault.png",
+    "sha256": "0605bbcc85606c0b421859691845aa722cb5d85a82d4c4f29e884201c7ace7c0",
+    "artifact_id": 15463322767,
+    "run_id": 46600432421,
+    "head": "9e2ffac750c1d2d66adcb3c514a0a5ce111b52b8",
+    "zip_sha256": "8c19690e4a5c231197a84d127fc965a14b73c18a6d350fd4bfccd61960a89d56",
+    "caption": "Local vault metadata after a synthetic sealed write; plaintext is not displayed."
+  },
+  {
+    "name": "PolicyHelix",
+    "repo": "Policyhelix",
+    "file": "policyhelix-reference.png",
+    "sha256": "d267b4073d5872f5e26f7551687cc0924ff78ed308ff60b784f9116fff1a4ab5",
+    "artifact_id": 15462919406,
+    "run_id": 46600437532,
+    "head": "3a7a9860da0f874502e96565f9fc4355c99f9f23",
+    "zip_sha256": "8ed68220b9775cd3f47758c2a983de55e8bf7d8d35dfb90a5ccacee7c21cd19e",
+    "caption": "Real loopback reference engine with six of six synthetic authorization stages passing."
+  },
+  {
+    "name": "BreachAtlas",
+    "repo": "Breachatlas",
+    "file": "breachatlas-workflow.png",
+    "sha256": "f037c9fa75ef288fb5aa261c9d9811bcac322187f583242940cf235797a71175",
+    "artifact_id": 15463661702,
+    "run_id": 46600484196,
+    "head": "9da3a86ef9de29b9d51c67d3ba1d6a0de4fda753",
+    "zip_sha256": "dd13ff1d1f2bc8685d86d3422d8128dc18eb0957fa31f32c5b3252dc2fcefd67",
+    "caption": "Synthetic sealed evidence, custody and timeline after authentic bundle verification."
+  },
+  {
+    "name": "Attestara",
+    "repo": "Parsa-Emami",
+    "file": "attestara-public-viewer.jpg",
+    "sha256": "fbdc21324b82c2785a54babdd6e340cae32cbef7cb64799bb24a23979460f09b",
+    "artifact_id": 15462854735,
+    "run_id": 46601228212,
+    "head": "c291fbb51e304b1acbb6376994cb4a26b59e168f",
+    "zip_sha256": "d38fbe4ace3a5df4fc6cdb8e08c20135579538063921a5e0d7e6cc3f34d833e9",
+    "caption": "Public browser viewer only; local Go engine and production acceptance are outside this capture."
+  }
+]

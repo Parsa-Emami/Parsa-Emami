@@ -69,7 +69,7 @@ def render_executive(p, reference):
         'EXPERIENCE': '\n'.join(f'- **{x["role"]} · {x["company"]}** ({x["start"]}–{x["end"] or "Present"}) — {x["description"]}' for x in p['experience'][:3]),
         'PROJECTS': '\n'.join(rows),
         'ACHIEVEMENTS': '\n'.join(f'- **{x["label"]}:** {x["claim"]} [Evidence]({x["url"]})' for x in executive['achievements']),
-        'GALLERY': gallery(executive['screenshots']),
+        'GALLERY': gallery(executive['screenshots']) + ('\n\n[Reviewed product captures](docs/product-evidence/README.md).' if (ROOT / 'docs/product-evidence/README.md').is_file() else ''),
         'ARCHITECTURE_IMAGE': picture('architecture', 'Conceptual architecture: verify release evidence, enforce authorization and preserve incident evidence.', p['site']['url'] + 'projects/'),
         'ARCHITECTURES': '\n'.join(f'- **{x["project"]}:** {x["flow"]}. [Architecture evidence]({x["evidence"]})' for x in executive['architecture']),
         'OBSERVATORY': '\n'.join(observatory),
