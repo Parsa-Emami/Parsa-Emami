@@ -56,7 +56,7 @@ Official GitHub Actions badges report individual workflows on the main branch, n
 
 {{SKILLS}}
 
-## Engineering specialties and public evidence
+### Engineering specialties and public evidence
 
 My work connects software engineering, backend architecture and application security. The following examples distinguish released software from development foundations and local experiments.
 

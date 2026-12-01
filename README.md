@@ -81,7 +81,7 @@ Official GitHub Actions badges report individual workflows on the main branch, n
 - **Security:** Security architecture · Threat modeling · Red team perspective · Authorization boundaries
 - **Product craft:** Responsive / RTL interfaces · Interaction states · System design · Information hierarchy
 
-## Engineering specialties and public evidence
+### Engineering specialties and public evidence
 
 My work connects software engineering, backend architecture and application security. The following examples distinguish released software from development foundations and local experiments.
 
