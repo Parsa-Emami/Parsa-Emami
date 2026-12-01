@@ -44,6 +44,8 @@ Six selected projects covering security engineering and full-stack delivery. Pub
 
 Historical repository captures: [MirageMesh public workspace](https://github.com/Parsa-Emami/Miragemesh/blob/b4bd30b23c59f4ec436507b49cff57476f187b6f/docs/evidence/C40/public-pages.jpg) · [Demian desktop walkthrough](https://github.com/Parsa-Emami/Demian/blob/2d225ecbc12ea20550d2da6f52b982e29cab4d0f/demian/docs/cafe-walkthrough/desktop-main.png). Neither is evidence of current production acceptance.
 
+[Reviewed product captures](docs/product-evidence/README.md).
+
 ## Technical architecture showcase
 
 <a href="https://parsaaemm.dev/projects/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/architecture-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4.1/architecture-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/architecture-dark.svg"><img src="assets/engineering-identity-v4.1/architecture-light.svg" alt="Conceptual architecture: verify release evidence, enforce authorization and preserve incident evidence." width="100%"></picture></a>
