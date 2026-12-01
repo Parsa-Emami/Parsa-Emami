@@ -29,10 +29,10 @@
       "id": "miragemesh",
       "name": "MirageMesh",
       "category": "Deception & local security",
-      "status": "Published v0.0.1 · stable v1 pending",
+      "status": "Published v1.0.0 · Linux amd64",
       "title": "A local security workflow, from sensor to incident.",
       "summary": "A local-first security application with a supervised Go engine, isolated decoys, durable offline event spooling and a browser interface for incident replay and triage.",
-      "scope": "The published v0.0.1 targets Linux amd64. Stable v1 and wider platform acceptance remain separate.",
+      "scope": "The published v1.0.0 targets Linux amd64; signed installation and actual v0.0.1 upgrade/rollback were verified. Wider platform and independent review remain separate.",
       "url": "https://github.com/Parsa-Emami/Miragemesh",
       "case_study": "https://github.com/Parsa-Emami/Miragemesh#full-product-endpoint",
       "kind": "Personal open source"
@@ -110,7 +110,7 @@
     "attestara": "v1.0.0",
     "keyhelix": "v1.0.0",
     "policyhelix": "v1.0.0",
-    "miragemesh": "v0.0.1",
+    "miragemesh": "v1.0.0",
     "breachatlas": "v1.0.0"
   },
   "executive": {
