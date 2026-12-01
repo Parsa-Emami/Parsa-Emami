@@ -1,0 +1,78 @@
+{
+  "revision": "4.2",
+  "architecture": "V4",
+  "assessed_on": "2026-12-01",
+  "final_approval": false,
+  "gates": [
+    {
+      "id": "FA-01",
+      "state": "partial",
+      "evidence": "Public Attestara viewer returned HTTP 200; screenshot transfer unavailable; no image published."
+    },
+    {
+      "id": "FA-02",
+      "state": "blocked",
+      "evidence": "KeyHelix local application requires a verified isolated runtime with Keycloak and OpenBao; no public Pages capture."
+    },
+    {
+      "id": "FA-03",
+      "state": "blocked",
+      "evidence": "PolicyHelix local application requires a verified isolated runtime; public Pages returned 404."
+    },
+    {
+      "id": "FA-04",
+      "state": "blocked",
+      "evidence": "BreachAtlas local application requires a verified isolated runtime; public Pages returned 404."
+    },
+    {
+      "id": "FA-05",
+      "state": "blocked",
+      "evidence": "Public profile showed MirageMesh, Demian, RiftRange; owner UI pin change needed."
+    },
+    {
+      "id": "FA-06",
+      "state": "implemented",
+      "evidence": "16 live browser combinations (8 sizes x 2 themes) defined; actual CI evidence pending."
+    },
+    {
+      "id": "FA-07",
+      "state": "implemented",
+      "evidence": "Corrected four light SVG variants; 12 color-pair regression checks; full WCAG conformance not certified."
+    },
+    {
+      "id": "FA-08",
+      "state": "implemented",
+      "evidence": "400 KB active artwork ceiling, per-SVG 20 KB ceiling; originals retained; no measured speed claim."
+    },
+    {
+      "id": "FA-09",
+      "state": "implemented",
+      "evidence": "All README HTTPS destinations collected, HTTP results separated into reachable/broken/inconclusive; complete run pending."
+    },
+    {
+      "id": "FA-10",
+      "state": "partial",
+      "evidence": "Website and online résumé returned 200 and align with published identity; LinkedIn account not changed or fully verified."
+    },
+    {
+      "id": "FA-11",
+      "state": "blocked",
+      "evidence": "No additional employer-authorized metrics supplied; existing public engineering outcomes retained."
+    },
+    {
+      "id": "FA-12",
+      "state": "blocked",
+      "evidence": "Independent recruiter and engineering manager feedback not collected."
+    },
+    {
+      "id": "FA-13",
+      "state": "implemented",
+      "evidence": "Permanent static, scheduled online, browser and artifact quality gate added."
+    },
+    {
+      "id": "FA-14",
+      "state": "partial",
+      "evidence": "V4 architecture preserved; final acceptance depends on evidence and owner/human gates."
+    }
+  ]
+}

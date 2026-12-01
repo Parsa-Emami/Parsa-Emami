@@ -1,0 +1,68 @@
+name: Profile quality gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'data/**'
+      - 'scripts/**'
+      - 'assets/engineering-identity-v4.1/**'
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/profile-quality.yml'
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/profile_quality_gate.py
+  online:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir -p profile-qa
+          python tools/profile_online_links.py > profile-qa/online-links.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-online-links
+          path: profile-qa/
+          retention-days: 14
+  browser:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/profile_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-browser-matrix
+          path: profile-qa/
+          retention-days: 14

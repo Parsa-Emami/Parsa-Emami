@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from verify_profile_links import audit
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets/engineering-identity-v4.1'
+SECTIONS = [
+    'Professional value proposition', 'Recruiter quick access',
+    'Professional experience & impact', 'Flagship engineering products',
+    'Technical architecture showcase', 'Engineering evidence',
+    'Security & release observatory', 'Technical expertise',
+    'Open source contributions', 'Technical publications',
+    'Career opportunities & contact',
+]
+PIN_ORDER = ['attestara', 'keyhelix', 'policyhelix', 'miragemesh', 'breachatlas', 'demian']
+BUDGET = 400_000
+NS = {'s': 'http://www.w3.org/2000/svg'}
+
+
+def luminance(color):
+    values = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
+    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
+    return sum(a*b for a, b in zip(linear, (.2126, .7152, .0722)))
+
+
+def contrast(a, b):
+    x, y = sorted([luminance(a), luminance(b)])
+    return (y + .05) / (x + .05)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def run():
+    cfg = json.loads((ROOT / 'data/readme.json').read_text())
+    profile = json.loads((ROOT / 'data/profile.json').read_text())
+    readme = (ROOT / 'README.md').read_text()
+    visible = readme.split('<details>', 1)[0]
+    require(re.findall(r'^## (.+)$', visible, re.M) == SECTIONS, 'V4 architecture drift')
+    require(cfg['featured_project_ids'] == PIN_ORDER, 'Featured/pin order drift')
+    require(cfg['executive']['revision'] == '4.2', 'Revision mismatch')
+    require(visible.index('[Résumé]') < 1700, 'Recruiter access moved')
+    require(visible.count('/badge.svg?branch=main') == 11, 'Workflow evidence drift')
+    require(visible.count('/releases/tag/') == 5, 'Release evidence drift')
+    require('{{' not in visible, 'Unresolved template')
+    require(profile['site']['url'] in visible and profile['professional']['resume'] in visible, 'Canonical routes drift')
+    result = audit(readme)
+    palette_results = []
+    for theme, palette in profile['design']['themes'].items():
+        accent = '#b83232' if theme == 'light' else palette['accent']
+        for foreground in (palette['ink'], palette['subtle'], accent):
+            for background in (palette['paper'], palette['card']):
+                ratio = contrast(foreground, background)
+                require(ratio >= 4.5, f'Contrast {theme}: {foreground}/{background} = {ratio:.3f}')
+                palette_results.append({'theme': theme, 'foreground': foreground, 'background': background, 'ratio': round(ratio, 3)})
+    svg_sizes = {}
+    for name in ('hero', 'architecture'):
+        for theme in ('light', 'dark'):
+            for mobile in (False, True):
+                path = ASSETS / f'{name}{"-mobile" if mobile else ""}-{theme}.svg'
+                doc = ET.parse(path).getroot()
+                require(doc.attrib['width'] == ('420' if mobile else '1120'), f'Incorrect SVG width: {path.name}')
+                require(bool(doc.findtext('s:title', namespaces=NS)) and bool(doc.findtext('s:desc', namespaces=NS)), f'Inaccessible SVG: {path.name}')
+                colors = {node.attrib.get('fill') for node in doc.iter() if node.tag == '{http://www.w3.org/2000/svg}text'}
+                allowed = {profile['design']['themes'][theme]['ink'], profile['design']['themes'][theme]['subtle'], '#b83232' if theme == 'light' else profile['design']['themes'][theme]['accent']}
+                require(colors <= allowed, f'Unexpected text color: {path.name}')
+                svg_sizes[path.name] = path.stat().st_size
+                require(svg_sizes[path.name] <= 20_000, f'SVG size budget: {path.name}')
+    image_sizes = {}
+    for item in cfg['executive']['screenshots']:
+        data = (ASSETS / item['local']).read_bytes()
+        blob = b'blob ' + str(len(data)).encode() + b'\0' + data
+        require(hashlib.sha1(blob).hexdigest() == item['sha'], 'Screenshot provenance changed')
+        image_sizes[item['local']] = len(data)
+    active_bytes = sum(image_sizes.values()) + max(svg_sizes[k] for k in svg_sizes if k.startswith('hero')) + max(svg_sizes[k] for k in svg_sizes if k.startswith('architecture'))
+    require(active_bytes <= BUDGET, f'Active artwork exceeds {BUDGET} bytes: {active_bytes}')
+    return {'status': 'pass', 'scope': 'repository-owned static checks only', 'active_artwork_bytes': active_bytes, 'budget_bytes': BUDGET, 'contrast_pairs': palette_results, 'svg_bytes': svg_sizes, 'screenshots_bytes': image_sizes, 'link_audit': result}
+
+
+if __name__ == '__main__':
+    try:
+        print(json.dumps(run(), indent=2))
+    except (ValueError, OSError, AssertionError) as exc:
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(1)
