@@ -47,7 +47,7 @@ def run():
     visible = readme.split('<details>', 1)[0]
     require(re.findall(r'^## (.+)$', visible, re.M) == SECTIONS, 'V4 architecture drift')
     require(cfg['featured_project_ids'] == PIN_ORDER, 'Featured/pin order drift')
-    require(cfg['executive']['revision'] == '4.2', 'Revision mismatch')
+    require(cfg['executive']['revision'] == '4.2.1', 'Revision mismatch')
     require(visible.index('[Résumé]') < 1700, 'Recruiter access moved')
     require(visible.count('/badge.svg?branch=main') == 11, 'Workflow evidence drift')
     require(visible.count('/releases/tag/') == 5, 'Release evidence drift')

@@ -109,3 +109,7 @@ V4 remains the stable architecture; V4.1 compacts the hero and project list, add
 ## Executive Identity Final Acceptance V4.2
 
 V4.2 retains the V4.1 layout, corrects owned SVG text contrast and adds permanent static, live-browser and online-link gates. See [acceptance register](docs/EXECUTIVE_FINAL_ACCEPTANCE_V42.md). Final acceptance is explicitly not granted until owner and independent evidence is complete.
+
+## V4.2.1 quality recovery
+
+See [root cause, remediation and closure](docs/EXECUTIVE_QUALITY_RECOVERY_V421.md). The architecture and artwork remain unchanged. Run the static gate and regression tests locally; the new workflow uses a pinned supported runner and preserves online and browser evidence.

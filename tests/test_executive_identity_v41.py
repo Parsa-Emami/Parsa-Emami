@@ -21,7 +21,7 @@ class ExecutiveRecruiterTests(unittest.TestCase):
 
     def test_revision_keeps_v4_architecture_and_compact_first_view(self):
         self.assertEqual(self.profile['readme']['presentation'], 'executive-engineering-identity-v4')
-        self.assertIn(self.cfg['revision'], ('4.1', '4.2'))
+        self.assertIn(self.cfg['revision'], ('4.1', '4.2', '4.2.1'))
         self.assertLess(self.visible.index('[Résumé]'), 1700)
         self.assertEqual(self.visible.count('<picture>'), 2)
         self.assertEqual(self.visible.count('[CI]('), 6)

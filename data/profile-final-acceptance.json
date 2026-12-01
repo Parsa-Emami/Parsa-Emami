@@ -1,5 +1,5 @@
 {
-  "revision": "4.2",
+  "revision": "4.2.1",
   "architecture": "V4",
   "assessed_on": "2026-12-01",
   "final_approval": false,
@@ -7,7 +7,7 @@
     {
       "id": "FA-01",
       "state": "partial",
-      "evidence": "Public Attestara viewer returned HTTP 200; screenshot transfer unavailable; no image published."
+      "evidence": "Public Attestara viewer returned HTTP 200. New actual-browser capture job added; artifact and publication still unverified."
     },
     {
       "id": "FA-02",
@@ -32,22 +32,22 @@
     {
       "id": "FA-06",
       "state": "implemented",
-      "evidence": "16 live browser combinations (8 sizes x 2 themes) defined; actual CI evidence pending."
+      "evidence": "Previous browser job failed before execution (Ubuntu 26.04 unsupported). Runner pinned to Ubuntu 24.04; 16-case evidence pending."
     },
     {
       "id": "FA-07",
       "state": "implemented",
-      "evidence": "Corrected four light SVG variants; 12 color-pair regression checks; full WCAG conformance not certified."
+      "evidence": "Previous static run verified 12 owned palette pairs, minimum 5.145:1; full WCAG conformance remains unverified."
     },
     {
       "id": "FA-08",
       "state": "implemented",
-      "evidence": "400 KB active artwork ceiling, per-SVG 20 KB ceiling; originals retained; no measured speed claim."
+      "evidence": "Previous static run measured 327253 bytes active artwork against 400000-byte ceiling."
     },
     {
       "id": "FA-09",
       "state": "implemented",
-      "evidence": "All README HTTPS destinations collected, HTTP results separated into reachable/broken/inconclusive; complete run pending."
+      "evidence": "Previous artifact: 68 reachable, zero broken, two HTTP 503 and one LinkedIn 999. Retry and explicit manual-required reporting added; new evidence pending."
     },
     {
       "id": "FA-10",
@@ -67,12 +67,27 @@
     {
       "id": "FA-13",
       "state": "implemented",
-      "evidence": "Permanent static, scheduled online, browser and artifact quality gate added."
+      "evidence": "Permanent static, online, browser and product-capture jobs. Recovery committed; fresh execution pending."
     },
     {
       "id": "FA-14",
       "state": "partial",
-      "evidence": "V4 architecture preserved; final acceptance depends on evidence and owner/human gates."
+      "evidence": "Final approval remains false until live quality, missing captures, account pins, employer-approved metrics and human acceptance are evidenced."
     }
-  ]
+  ],
+  "last_recovery": {
+    "source_run": "https://github.com/Parsa-Emami/Parsa-Emami/actions/runs/46584693517",
+    "prior_online": {
+      "reachable": 68,
+      "broken": 0,
+      "inconclusive": 3
+    },
+    "prior_static": {
+      "passed": true,
+      "active_artwork_bytes": 327253,
+      "min_contrast": 5.145
+    },
+    "prior_browser": "Playwright 1.56.0 unsupported on Ubuntu 26.04",
+    "new_run_verified": false
+  }
 }
