@@ -90,19 +90,20 @@
     "prior_browser": "Playwright 1.56.0 unsupported on Ubuntu 26.04",
     "new_run_verified": false,
     "followup_observation": {
-      "source_run": "https://github.com/Parsa-Emami/Parsa-Emami/actions/runs/46586207700",
-      "head": "34530b5a394fec6efd15a8ce004461a0127fbccc",
+      "source_run": "https://github.com/Parsa-Emami/Parsa-Emami/actions/runs/46598360868",
+      "head": "6e20624e00b4bd340e92be07ae52200ace7372e1",
       "static": "success",
       "browser": "success",
       "product_capture": "success",
       "online": "failure",
       "counts": {
-        "reachable": 57,
+        "reachable": 61,
         "broken": 0,
-        "inconclusive": 13,
+        "inconclusive": 9,
         "manual_required": 1
       },
-      "scope": "Historical run, not acceptance of current main. Capture artifact not inspected."
+      "raw_source_reachable": 9,
+      "scope": "Historical run. Actual capture not yet inspected; no current-head full acceptance."
     }
   }
 }
