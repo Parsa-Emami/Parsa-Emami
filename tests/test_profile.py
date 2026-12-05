@@ -54,7 +54,9 @@ class PublicProfile(unittest.TestCase):
             self.assertTrue(project['scope'])
             self.assertIn(project['summary'], self.site)
         self.assertNotIn('None has shipped', self.readme + self.site)
-        self.assertIn('The current shell does not run the domain engine.', self.site)
+        self.assertIn('C30 is repository-owned evidence for a tested local Chromium workflow, not a published v1 or independent security audit.', self.site)
+        self.assertIn('deterministic flow-rule evaluation', self.site)
+        self.assertNotIn('The current shell does not run the domain engine.', self.site)
         self.assertIn('verification runs in the Linux CLI.', self.site)
 
     def test_readme_contains_supported_passive_markup(self):
