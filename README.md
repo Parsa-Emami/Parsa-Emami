@@ -87,6 +87,7 @@ My work connects software engineering, backend architecture and application secu
 
 | Area | Public engineering evidence |
 | --- | --- |
+| Threat modeling and security architecture | [RiskWeft](https://github.com/Parsa-Emami/Riskweft) — deterministic flow-rule evaluation and local project recovery; [C30 workflow evidence](https://github.com/Parsa-Emami/Riskweft/blob/8ea21e08ca1efcd9a4050a56fde8df0e3572ef26/plans/commits/C30.md) (see [record](https://github.com/Parsa-Emami/Riskweft/blob/fbf191f3e543f220f678876db874ed3102607ed6/docs/evidence/C30.json)); not a v1 release or independent audit |
 | Software supply chain security | [Attestara](https://github.com/Parsa-Emami/Attestara) — release evidence, SBOM validation and configurable signer trust |
 | Authorization and API security | [PolicyHelix](https://github.com/Parsa-Emami/Policyhelix) — policy evaluation; [AuthZProof](https://github.com/Parsa-Emami/AuthZProof) — offline authorization regression evidence, development foundation |
 | Cryptography and key management | [KeyHelix](https://github.com/Parsa-Emami/Keyhelix) — scoped secrets access and key rotation |
