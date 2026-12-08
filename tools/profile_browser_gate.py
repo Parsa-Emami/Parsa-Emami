@@ -30,6 +30,7 @@ def run():
                     article.get_by_role('heading', name='Engineering focus', exact=True).wait_for(state='visible')
                     article.get_by_role('heading', name='Selected work', exact=True).wait_for(state='visible')
                     article.get_by_role('heading', name='Open source & writing', exact=True).wait_for(state='visible')
+                    article.get_by_text('Software Engineer', exact=True).wait_for(state='visible')
                     row['http_status'] = response.status if response else None
                     row['title'] = article.locator('h1').first.inner_text()
                     row['metrics'] = article.evaluate("""async el => {
@@ -44,7 +45,10 @@ def run():
                       const selected = [...(picture?.querySelectorAll('source') || [])].find(n => !n.media || matchMedia(n.media).matches);
                       const selectedUrl = selected?.srcset || hero?.src || '';
                       const resolved = selectedUrl ? new URL(selectedUrl.trim().split(/\\s+/)[0], document.baseURI).href : '';
-                      return {width: el.clientWidth, scrollWidth: el.scrollWidth,
+                      const demo = [...el.querySelectorAll('a')].find(a => a.textContent.trim() === 'Try the Attestara demo');
+                      return {demoHref: demo?.href || '',
+                        demoBeforeHero: !!demo && !!picture && !!(demo.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING),
+                        width: el.clientWidth, scrollWidth: el.scrollWidth,
                         heroWidth: hero?.naturalWidth || 0, heroSource: hero?.currentSrc || '', selectedSource: resolved,
                         heroMatchesSource: !!hero && hero.currentSrc === resolved,
                         links: [...el.querySelectorAll('a')].map(n => n.textContent.trim()),
@@ -56,10 +60,21 @@ def run():
                         prefersDark: matchMedia('(prefers-color-scheme: dark)').matches};
                     }""")
                     metrics = row['metrics']
-                    expected_alt = {'Build with intent. Verify with evidence. PE monogram.', 'Release evidence', 'Static analysis', 'Game systems'}
+                    expected_alt = ['Build with intent. Verify with evidence. PE monogram.']
                     expected_width = 360 if width <= 640 else 760
-                    required_links = {'Website', 'LinkedIn', 'Résumé', 'Email', 'Attestara', 'Cipherlint', 'Demian', 'Engineering evidence'}
-                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and metrics['imageCount'] == 4 and expected_alt == set(metrics['skills']) and required_links <= set(metrics['links']) and metrics['heroWidth'] == expected_width and metrics['heroMatchesSource'] and metrics['prefersDark'] == (scheme == 'dark'))
+                    featured = ['Attestara', 'RiskWeft', 'Mastery Lab', 'SchemaRehearsal', 'MirageMesh', 'Demian']
+                    required_links = {'Portfolio', 'Résumé', 'LinkedIn', 'Engineering evidence',
+                                      "Attestara's independent evaluation guide", 'public OWASP ASVS proposal'}
+                    links = metrics['links']
+                    row['passed'] = bool(
+                        row['http_status'] == 200 and row['title'] == 'Parsa Emami'
+                        and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt']
+                        and metrics['imageCount'] == 1 and metrics['skills'] == expected_alt
+                        and required_links <= set(links) and [link for link in links if link in featured] == featured
+                        and metrics['heroWidth'] == expected_width and metrics['heroMatchesSource']
+                        and metrics['prefersDark'] == (scheme == 'dark') and metrics['demoBeforeHero']
+                        and metrics['demoHref'] == ATTESTARA + '#passport'
+                    )
                     page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(filename), full_page=False, timeout=15000)
                 except Exception as exc:
