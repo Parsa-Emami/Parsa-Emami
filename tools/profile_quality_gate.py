@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from verify_profile_links import audit
+from verify_profile_links import Elements, audit
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/engineering-identity-v4.1'
@@ -46,16 +46,38 @@ def run():
     public = (ROOT / 'README.md').read_text(encoding='utf-8')
     require(public == (ROOT / 'data/profile-readme.md').read_text(encoding='utf-8'), 'Public README differs from its source')
     require(len(public) < 4000, 'Minimal profile exceeds size budget')
-    require('# Parsa Emami' in public and '## Engineering focus' in public and '## Selected work' in public, 'Public identity or sections missing')
+    require(public.startswith('# Parsa Emami\n'), 'Public identity missing')
+    require(re.findall(r'^## (.+)$', public, re.M) == ['Engineering focus', 'Selected work', 'Open source & writing'], 'Public section order drift')
     require('Build with intent. Verify with evidence.' in public, 'Personal engineering signature missing')
     require(profile['site']['url'] in public and profile['professional']['resume'] in public, 'Public canonical links missing')
     require('](PROFILE-EVIDENCE.md)' in public, 'Detailed engineering evidence not linked')
     public_audit = audit(public)
-    require(public_audit['image_count'] == 7, 'Public icon count drift')
-    mark = ET.parse(ROOT / 'assets/profile-minimal/pe-mark.svg').getroot()
-    require(bool(mark.findtext('s:title', namespaces=NS)) and bool(mark.findtext('s:desc', namespaces=NS)), 'Monogram accessibility missing')
-    require((ROOT / 'assets/profile-minimal/pe-mark.svg').stat().st_size < 4000, 'Monogram size budget exceeded')
-    require(all(node.tag.split('}')[-1] not in {'script', 'foreignObject', 'animate'} and not any(key.startswith('on') or key.endswith('href') for key in node.attrib) for node in mark.iter()), 'Monogram must be passive')
+    require(public_audit['image_count'] == 4, 'Public image count drift')
+    assets = ROOT / 'assets/profile-v6'
+    artwork = {}
+    expected = {f'signature{"-mobile" if mobile else ""}-{theme}.svg' for theme in ('light', 'dark') for mobile in (False, True)} | {'attestara.svg', 'cipherlint.svg', 'demian.svg'}
+    require({p.name for p in assets.glob('*.svg')} == expected, 'V6 artwork inventory drift')
+    image_refs = [attrs[k] for tag, attrs in Elements(public).tags for k in ('src', 'srcset') if k in attrs]
+    require(set(image_refs) == {'assets/profile-v6/' + name for name in expected}, 'V6 must use all and only local artwork')
+    for name in sorted(expected):
+        path = assets / name
+        doc = ET.parse(path).getroot()
+        require(bool(doc.findtext('s:title', namespaces=NS)) and bool(doc.findtext('s:desc', namespaces=NS)), f'Inaccessible artwork: {name}')
+        require(all(node.tag.split('}')[-1] not in {'script', 'foreignObject', 'animate', 'set', 'image', 'use', 'style'} and not any(key.startswith('on') or key.endswith('href') for key in node.attrib) for node in doc.iter()), f'Artwork is not passive: {name}')
+        artwork[name] = path.stat().st_size
+        require(artwork[name] < 5000, f'Artwork too large: {name}')
+        if name.startswith('signature'):
+            mobile = '-mobile' in name
+            theme = 'dark' if name.endswith('-dark.svg') else 'light'
+            palette = profile['design']['themes'][theme]
+            require(doc.attrib['width'] == ('360' if mobile else '760'), f'Artwork width drift: {name}')
+            allowed = {palette['ink'], palette['subtle'], '#b83232' if theme == 'light' else palette['accent']}
+            for node in doc.iter():
+                if node.tag == '{http://www.w3.org/2000/svg}text' and 'fill' in node.attrib:
+                    require(node.attrib['fill'] in allowed and contrast(node.attrib['fill'], palette['paper']) >= 4.5, f'Insufficient contrast: {name}')
+    require(sum(artwork.values()) <= 20000, 'V6 artwork budget exceeded')
+    public_audit['artwork_bytes'] = sum(artwork.values())
+    public_audit['local_artwork_count'] = len(artwork)
     readme = (ROOT / 'PROFILE-EVIDENCE.md').read_text(encoding='utf-8')
     visible = readme.split('<details>', 1)[0]
     require(re.findall(r'^## (.+)$', visible, re.M) == SECTIONS, 'V4 architecture drift')

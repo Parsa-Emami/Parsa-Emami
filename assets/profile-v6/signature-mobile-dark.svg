@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="126" viewBox="0 0 360 126" role="img" aria-labelledby="title desc">
+  <title id="title">Build with intent. Verify with evidence.</title>
+  <desc id="desc">Parsa Emami's engineering signature and original PE monogram.</desc>
+  <rect x="0.5" y="0.5" width="359" height="125" rx="12" fill="#161819" stroke="#3a3d3c"/>
+  <path d="M17 18h18" stroke="#f0968a" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="43" y="21" fill="#aaa99f" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1">ENGINEERING / SECURITY</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#f1f0e8" font-size="22" letter-spacing="-0.65">
+    <text x="17" y="56">Build with intent.</text>
+    <text x="17" y="83">Verify with evidence.</text>
+  </g>
+  <path d="M271 33v62" stroke="#3a3d3c" stroke-width="1"/>
+  <g transform="translate(285 35) scale(0.78)">
+    <rect x="0.5" y="0.5" width="63" height="63" rx="10" fill="#161819" stroke="#3a3d3c"/>
+    <path d="M13 46V18H24a10 10 0 0 1 0 20h-5M37 18H51M37 32H48M37 46H51" fill="none" stroke="#f1f0e8" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="round"/>
+    <path d="M37 18V46" stroke="#f0968a" stroke-width="3.5" stroke-linecap="square"/>
+    <circle cx="51" cy="53" r="1.8" fill="#f0968a"/>
+  </g>
+  <text x="17" y="108" fill="#aaa99f" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing=".75">PARSA EMAMI / OPEN SOURCE</text>
+</svg>

@@ -29,6 +29,7 @@ def run():
                     article.wait_for(state='visible', timeout=20_000)
                     article.get_by_role('heading', name='Engineering focus', exact=True).wait_for(state='visible')
                     article.get_by_role('heading', name='Selected work', exact=True).wait_for(state='visible')
+                    article.get_by_role('heading', name='Open source & writing', exact=True).wait_for(state='visible')
                     row['http_status'] = response.status if response else None
                     row['title'] = article.locator('h1').first.inner_text()
                     row['metrics'] = article.evaluate("""async el => {
@@ -38,7 +39,15 @@ def run():
                       await document.fonts.ready;
                       const bounds = el.getBoundingClientRect();
                       const nodes = [...el.querySelectorAll('h1,h2,p,li,picture,img')].filter(n => n.getClientRects().length && !n.closest('details:not([open])') && !n.closest('table'));
+                      const picture = el.querySelector('picture');
+                      const hero = picture?.querySelector('img');
+                      const selected = [...(picture?.querySelectorAll('source') || [])].find(n => !n.media || matchMedia(n.media).matches);
+                      const selectedUrl = selected?.srcset || hero?.src || '';
+                      const resolved = selectedUrl ? new URL(selectedUrl.trim().split(/\\s+/)[0], document.baseURI).href : '';
                       return {width: el.clientWidth, scrollWidth: el.scrollWidth,
+                        heroWidth: hero?.naturalWidth || 0, heroSource: hero?.currentSrc || '', selectedSource: resolved,
+                        heroMatchesSource: !!hero && hero.currentSrc === resolved,
+                        links: [...el.querySelectorAll('a')].map(n => n.textContent.trim()),
                         overflowing: nodes.filter(n => n.getBoundingClientRect().right > bounds.right + 2 || n.getBoundingClientRect().left < bounds.left - 2).map(n => n.tagName),
                         imageFailures: imgs.filter(n => !n.complete || n.naturalWidth === 0).map(n => n.alt),
                         missingAlt: imgs.filter(n => !n.hasAttribute('alt')).length,
@@ -47,8 +56,10 @@ def run():
                         prefersDark: matchMedia('(prefers-color-scheme: dark)').matches};
                     }""")
                     metrics = row['metrics']
-                    expected_skills = {'PHP', 'Laravel', 'Go', 'JavaScript', 'TypeScript', 'Python'}
-                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and metrics['imageCount'] == 7 and 'PE monogram' in metrics['skills'] and expected_skills <= set(metrics['skills']) and metrics['prefersDark'] == (scheme == 'dark'))
+                    expected_alt = {'Build with intent. Verify with evidence. PE monogram.', 'Release evidence', 'Static analysis', 'Game systems'}
+                    expected_width = 360 if width <= 640 else 760
+                    required_links = {'Website', 'LinkedIn', 'Résumé', 'Email', 'Attestara', 'Cipherlint', 'Demian', 'Engineering evidence'}
+                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and metrics['imageCount'] == 4 and expected_alt == set(metrics['skills']) and required_links <= set(metrics['links']) and metrics['heroWidth'] == expected_width and metrics['heroMatchesSource'] and metrics['prefersDark'] == (scheme == 'dark'))
                     page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(filename), full_page=False, timeout=15000)
                 except Exception as exc:

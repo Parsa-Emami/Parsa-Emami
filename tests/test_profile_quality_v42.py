@@ -18,12 +18,16 @@ class ProfileQualityTests(unittest.TestCase):
 
     def test_minimal_public_profile(self):
         result = run()
-        self.assertEqual(result['public_readme_audit']['image_count'], 7)
+        self.assertEqual(result['public_readme_audit']['image_count'], 4)
+        self.assertEqual(result['public_readme_audit']['local_artwork_count'], 7)
+        self.assertLessEqual(result['public_readme_audit']['artwork_bytes'], 20000)
         self.assertGreaterEqual(result['public_readme_audit']['checked_links'], 15)
         public = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('Build with intent. Verify with evidence.', public)
         self.assertNotIn('Hi, I\'m', public)
-        self.assertIn('assets/profile-minimal/pe-mark.svg', public)
+        self.assertIn('assets/profile-v6/signature-light.svg', public)
+        self.assertNotIn('raw.githubusercontent.com', public)
+        self.assertIn('## Open source & writing', public)
 
     def test_contrast_threshold(self):
         self.assertAlmostEqual(contrast('#000000', '#ffffff'), 21)

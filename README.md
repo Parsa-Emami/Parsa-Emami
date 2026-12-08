@@ -1,33 +1,33 @@
-<img align="right" src="assets/profile-minimal/pe-mark.svg" width="64" height="64" alt="PE monogram">
-
 # Parsa Emami
 
 **Software Engineer · Security Architect**
 
-Build with intent. Verify with evidence.
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-v6/signature-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="assets/profile-v6/signature-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-v6/signature-dark.svg">
+  <img src="assets/profile-v6/signature-light.svg" alt="Build with intent. Verify with evidence. PE monogram." width="100%">
+</picture>
 
-I develop backend systems and open-source security tools, with a focus on architecture, authorization and software integrity.
+I build backend systems and security tools that make software easier to trust, maintain and verify.
 
 [Website](https://parsaaemm.dev/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/) · [Résumé](https://parsaaemm.dev/resume/) · [Email](mailto:parsa.emm@gmail.com)
 
 ## Engineering focus
 
-- **Systems** — Backend architecture, domain modeling and reliable software.
-- **Security** — Application security, threat modeling and secure delivery.
+**Systems** — Backend architecture, domain modeling, reliable delivery.  
+**Security** — Authorization, threat modeling, software integrity.
 
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/php/php-original.svg" width="36" height="36" alt="PHP">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/laravel/laravel-original.svg" width="36" height="36" alt="Laravel">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/go/go-original-wordmark.svg" width="36" height="36" alt="Go">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/javascript/javascript-original.svg" width="36" height="36" alt="JavaScript">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg" width="36" height="36" alt="TypeScript">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/python/python-original.svg" width="36" height="36" alt="Python">
-</p>
+`PHP` · `Laravel` · `Go` · `TypeScript` · `JavaScript` · `Python`
 
 ## Selected work
 
-- [Attestara](https://github.com/Parsa-Emami/Attestara) — Software release evidence and integrity.
-- [Cipherlint](https://github.com/Parsa-Emami/Cipherlint) — Static analysis for cryptographic misuse.
-- [Demian](https://github.com/Parsa-Emami/Demian) — Browser games and backend engineering.
+- <img src="assets/profile-v6/attestara.svg" alt="Release evidence" width="24" height="24" align="top"> **[Attestara](https://github.com/Parsa-Emami/Attestara)** — Verify release artifacts, manifests and signer trust.
+- <img src="assets/profile-v6/cipherlint.svg" alt="Static analysis" width="24" height="24" align="top"> **[Cipherlint](https://github.com/Parsa-Emami/Cipherlint)** — Detect cryptographic misuse through static analysis.
+- <img src="assets/profile-v6/demian.svg" alt="Game systems" width="24" height="24" align="top"> **[Demian](https://github.com/Parsa-Emami/Demian)** — Browser game systems, competition and backend engineering.
 
-[All repositories](https://github.com/Parsa-Emami?tab=repositories) · [Technical writing](https://parsaaemm.dev/writing/) · [Engineering evidence](PROFILE-EVIDENCE.md)
+## Open source & writing
+
+[Contribution activity](https://github.com/Parsa-Emami#contribution-activity) · [External merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AParsa-Emami+-user%3AParsa-Emami) · [Technical notes](https://parsaaemm.dev/writing/)
+
+[All repositories](https://github.com/Parsa-Emami?tab=repositories) · [Engineering evidence](PROFILE-EVIDENCE.md)
