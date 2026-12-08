@@ -25,9 +25,10 @@ def run():
                 filename = OUTPUT / f'{width}x{height}-{scheme}.png'
                 try:
                     response = page.goto(URL, wait_until='domcontentloaded', timeout=35_000)
-                    article = page.locator('.markdown-body').filter(has=page.get_by_role('heading', name="Hi, I'm Parsa Emami 👋", exact=True)).first
+                    article = page.locator('.markdown-body').filter(has=page.get_by_role('heading', name='Parsa Emami', exact=True)).first
                     article.wait_for(state='visible', timeout=20_000)
-                    article.get_by_text('Professional skills', exact=True).wait_for(state='visible')
+                    article.get_by_role('heading', name='Engineering focus', exact=True).wait_for(state='visible')
+                    article.get_by_role('heading', name='Selected work', exact=True).wait_for(state='visible')
                     row['http_status'] = response.status if response else None
                     row['title'] = article.locator('h1').first.inner_text()
                     row['metrics'] = article.evaluate("""async el => {
@@ -47,7 +48,7 @@ def run():
                     }""")
                     metrics = row['metrics']
                     expected_skills = {'PHP', 'Laravel', 'Go', 'JavaScript', 'TypeScript', 'Python'}
-                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and metrics['imageCount'] == 9 and expected_skills <= set(metrics['skills']) and metrics['prefersDark'] == (scheme == 'dark'))
+                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and metrics['imageCount'] == 7 and 'PE monogram' in metrics['skills'] and expected_skills <= set(metrics['skills']) and metrics['prefersDark'] == (scheme == 'dark'))
                     page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(filename), full_page=False, timeout=15000)
                 except Exception as exc:

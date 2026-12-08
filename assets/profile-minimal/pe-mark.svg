@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">PE — Parsa Emami</title>
+  <desc id="desc">A compact geometric PE monogram with a coral accent.</desc>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#262624"/>
+  <path d="M14 47V17H25C31 17 34 21 34 27C34 33 30 37 25 37H19" fill="none" stroke="#f5f4ef" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M39 17H50M39 32H48M39 47H50" fill="none" stroke="#f5f4ef" stroke-width="4" stroke-linecap="square"/>
+  <path d="M39 17V47" stroke="#f0968a" stroke-width="4" stroke-linecap="square"/>
+</svg>
