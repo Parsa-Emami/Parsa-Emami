@@ -137,10 +137,10 @@
       "id": "riskweft",
       "name": "RiskWeft",
       "category": "Security architecture",
-      "status": "Local-first threat modeling · C30 workflow evidence",
+      "status": "Released v1.0.0 · local-first threat modeling",
       "title": "Model architecture, evaluate explained threats and preserve review history.",
       "summary": "A browser-local threat modeling workspace with deterministic flow-rule evaluation, explained findings, threat review, immutable revisions and portable project archives. C30 records a clean-clone workflow and restart/restore.",
-      "scope": "C30 is repository-owned evidence for a tested local Chromium workflow, not a published v1 or independent security audit.",
+      "scope": "C30 is historical repository-owned workflow evidence. v1.0.0 was published separately. Neither establishes independent security audit or production adoption.",
       "url": "https://github.com/Parsa-Emami/Riskweft",
       "case_study": "https://parsaaemm.dev/projects/riskweft/",
       "kind": "Personal open source"

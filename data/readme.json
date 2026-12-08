@@ -114,8 +114,8 @@
     "breachatlas": "v1.0.0"
   },
   "executive": {
-    "value": "I build maintainable backend and full-stack systems with PHP/Laravel and Go, integrating application security, authorization boundaries and reproducible release evidence into software delivery. My public engineering work demonstrates how I reason about architecture, test failure paths and communicate trade-offs.",
-    "positioning": "Backend / Full-Stack Engineering · Application Security",
+    "value": "I am a software engineer building web products and developer tools. My public work shows how I join interfaces, application behavior and delivery, then verify the decisions that make a change safe. Application security is part of that practice.",
+    "positioning": "Software Engineering · Product Development · Application Security",
     "workflows": {
       "attestara": "release-gate.yml",
       "keyhelix": "release-gate.yml",

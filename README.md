@@ -1,6 +1,12 @@
 # Parsa Emami
 
-**Software Engineer · Security Architect**
+**Software Engineer**
+
+I build web products and developer tools, from user-facing interfaces to APIs and release pipelines. I use security engineering to make changes easier to verify and failures easier to diagnose.
+
+**[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Read a case study](https://parsaaemm.dev/projects/attestara/) · [Contribute](#open-source--writing)
+
+[Portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/)
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-v6/signature-mobile-dark.svg">
@@ -9,43 +15,25 @@
   <img src="assets/profile-v6/signature-light.svg" alt="Build with intent. Verify with evidence. PE monogram." width="100%">
 </picture>
 
-I build backend systems and security tools that make software easier to trust, maintain and verify.
-
-[Website](https://parsaaemm.dev/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/) · [Résumé](https://parsaaemm.dev/resume/) · [Email](mailto:parsa.emm@gmail.com)
-
 ## Engineering focus
 
-**Systems** — Backend architecture, domain modeling, reliable delivery.  
-**Security** — Authorization, threat modeling, software integrity.
+Product engineering · System design · Testing and delivery · Application security
 
-`PHP` · `Laravel` · `Go` · `TypeScript` · `JavaScript` · `Python`
+`PHP / Laravel` · `Go` · `TypeScript / React` · `Python`
 
 ## Selected work
 
-- <img src="assets/profile-v6/attestara.svg" alt="Release evidence" width="24" height="24" align="top"> **[Attestara](https://github.com/Parsa-Emami/Attestara)** — Verify release artifacts, manifests and signer trust.
-- <img src="assets/profile-v6/cipherlint.svg" alt="Static analysis" width="24" height="24" align="top"> **[Cipherlint](https://github.com/Parsa-Emami/Cipherlint)** — Detect cryptographic misuse through static analysis.
-- <img src="assets/profile-v6/demian.svg" alt="Game systems" width="24" height="24" align="top"> **[Demian](https://github.com/Parsa-Emami/Demian)** — Browser game systems, competition and backend engineering.
+- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — [Open the viewer](https://parsa-emami.github.io/Attestara/#passport) and inspect the [example passport](https://parsa-emami.github.io/Attestara/example-passport.json). Look for separate policy, integrity and signer-trust results. The viewer displays claims; the [local release](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0) verifies them.
+- **[RiskWeft](https://github.com/Parsa-Emami/Riskweft)** — Compare architecture revisions and see why a finding changed. [Published v1.0.0](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0).
+- **[Mastery Lab](https://github.com/Parsa-Emami/problem-solving-mastery)** — [Open the app](https://parsa-emami.github.io/problem-solving-mastery/) for interactive engineering practice, including [DevOps 60](https://parsa-emami.github.io/problem-solving-mastery/#devops/workspace).
+- **[SchemaRehearsal](https://github.com/Parsa-Emami/schema-rehearsal)** — [Try the experimental offline example](https://github.com/Parsa-Emami/schema-rehearsal#quickstart): a migration can succeed while breaking an older client.
+- **[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — [Open the browser workspace](https://parsa-emami.github.io/Miragemesh/) to inspect sample defensive event evidence; the engine runs locally.
+- **[Demian](https://github.com/Parsa-Emami/Demian)** — Browser games and competition systems. [Join the mobile playtest](https://github.com/Parsa-Emami/Demian/discussions/239).
 
-## Project demos & community
-
-Pick one workflow to try. Each discussion includes a question you can answer or a small way to contribute.
-
-### Security engineering
-
-- **[RiskWeft](https://github.com/Parsa-Emami/Riskweft)** — Compare threat-model revisions and inspect what changed. [v1.0.0](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0) · [Try a review and share feedback](https://github.com/Parsa-Emami/Riskweft/discussions/52) · [Starter issue](https://github.com/Parsa-Emami/Riskweft/issues/53)
-- **[CipherLint](https://github.com/Parsa-Emami/Cipherlint)** — Local Rust-based analysis for selected PHP and Python cryptographic patterns. Development preview. [Try a synthetic example](https://github.com/Parsa-Emami/Cipherlint/discussions/52) · [Starter issue](https://github.com/Parsa-Emami/Cipherlint/issues/53)
-- **[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — Follow sample defensive telemetry into an incident timeline. [Browser demo](https://parsa-emami.github.io/Miragemesh/) · [Share feedback](https://github.com/Parsa-Emami/Miragemesh/discussions/26) · [Starter issue](https://github.com/Parsa-Emami/Miragemesh/issues/27)
-- **[KeyHelix](https://github.com/Parsa-Emami/Keyhelix)** — Review how a local secrets workspace handles provider failure. [v1.0.0](https://github.com/Parsa-Emami/Keyhelix/releases/tag/v1.0.0) · [Try the outage scenario](https://github.com/Parsa-Emami/Keyhelix/discussions/18) · [Starter issue](https://github.com/Parsa-Emami/Keyhelix/issues/19)
-- **[BreachAtlas](https://github.com/Parsa-Emami/Breachatlas)** — Preserve a synthetic incident record and verify the exported evidence offline. [v1.0.0](https://github.com/Parsa-Emami/Breachatlas/releases/tag/v1.0.0) · [Review a sample case](https://github.com/Parsa-Emami/Breachatlas/discussions/19) · [Starter issue](https://github.com/Parsa-Emami/Breachatlas/issues/20)
-- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — Separate artifact integrity, release policy, and signer trust. [Browser demo and v1.0.0](https://github.com/Parsa-Emami/Attestara/discussions/24)
-
-### Backend reliability & interactive systems
-
-- **[SchemaRehearsal](https://github.com/Parsa-Emami/schema-rehearsal)** — Explore a migration that succeeds but breaks an older client. Experimental. [Run the offline example](https://github.com/Parsa-Emami/schema-rehearsal/discussions/19)
-- **[Demian](https://github.com/Parsa-Emami/Demian)** — Browser games and the backend systems behind them. [Join the mobile playtest discussion](https://github.com/Parsa-Emami/Demian/discussions/239) · [Starter issue](https://github.com/Parsa-Emami/Demian/issues/240)
+[Engineering evidence](PROFILE-EVIDENCE.md) · [More projects and starter issues](PROJECTS.md)
 
 ## Open source & writing
 
-[Contribution activity](https://github.com/Parsa-Emami#contribution-activity) · [External merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AParsa-Emami+-user%3AParsa-Emami) · [Technical notes](https://parsaaemm.dev/writing/)
+Start with a [RiskWeft starter issue](https://github.com/Parsa-Emami/Riskweft/issues/53) or [Attestara's independent evaluation guide](REPRODUCE.md). For external work, see my [public OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630).
 
-[All repositories](https://github.com/Parsa-Emami?tab=repositories) · [Engineering evidence](PROFILE-EVIDENCE.md)
+[Technical notes](https://parsaaemm.dev/writing/) · [All public repositories](https://github.com/Parsa-Emami?tab=repositories)

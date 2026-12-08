@@ -6,7 +6,7 @@
 
 ## Professional value proposition
 
-I build maintainable backend and full-stack systems with PHP/Laravel and Go, integrating application security, authorization boundaries and reproducible release evidence into software delivery. My public engineering work demonstrates how I reason about architecture, test failure paths and communicate trade-offs.
+I am a software engineer building web products and developer tools. My public work shows how I join interfaces, application behavior and delivery, then verify the decisions that make a change safe. Application security is part of that practice.
 
 ## Recruiter quick access
 
@@ -29,9 +29,11 @@ Enterprise work is confidential. [Full career history](https://parsaaemm.dev/res
 - **BreachAtlas — release integrity:** The v1.0.0 C40 record documents installed-release attestation verification and rejection of modified release metadata. [Evidence](https://github.com/Parsa-Emami/Breachatlas/blob/cb111f138f5210a2de49b6cf090880a221ec5c06/docs/evidence/C40.json)
 - **Demian — load-test engineering:** The isolated CI suite is designed to exercise 100 concurrent HTTP requests and replay/idempotency checks; this is not a production capacity claim. [Evidence](https://github.com/Parsa-Emami/Demian/blob/2d225ecbc12ea20550d2da6f52b982e29cab4d0f/demian/docs/production/PR09_LOAD_SECURITY_ACCEPTANCE.fa.md)
 
+[Public showcase and pin order](README.md#selected-work) · [Run a reproducible Attestara example](REPRODUCE.md)
+
 ## Flagship engineering products
 
-Six selected projects covering security engineering and full-stack delivery. Published tags are not claims of independent audit or production approval.
+Six detailed engineering case studies covering security engineering and full-stack delivery. The profile’s current showcase includes other projects with a public demo or an onboarding route. Published tags are not claims of independent audit or production approval.
 
 - **[Attestara](https://github.com/Parsa-Emami/Attestara)** — *Local CLI + browser viewer*. A local release-evidence CLI that checks manifests, file bytes and SBOMs, evaluates the evidence-presence rule, and assesses signatures against independently configured trust. [Technical evidence](https://parsaaemm.dev/projects/attestara/) · [CI](https://github.com/Parsa-Emami/Attestara/actions) · [v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0)
 - **[KeyHelix](https://github.com/Parsa-Emami/Keyhelix)** — *Local-first workspace · Linux v1 release*. Offline-first secrets and authorization workspace with scoped access, audited reveals and key rotation. The published release targets Linux x86_64. [Technical evidence](https://github.com/Parsa-Emami/Keyhelix/blob/main/docs/release/USER_GUIDE.md) · [CI](https://github.com/Parsa-Emami/Keyhelix/actions) · [v1.0.0](https://github.com/Parsa-Emami/Keyhelix/releases/tag/v1.0.0)
@@ -83,11 +85,11 @@ Official GitHub Actions badges report individual workflows on the main branch, n
 
 ### Engineering specialties and public evidence
 
-My work connects software engineering, backend architecture and application security. The following examples distinguish released software from development foundations and local experiments.
+My work connects user-facing software, application architecture, testing and security. The following examples distinguish released software from development foundations and local experiments.
 
 | Area | Public engineering evidence |
 | --- | --- |
-| Threat modeling and security architecture | [RiskWeft](https://github.com/Parsa-Emami/Riskweft) — deterministic flow-rule evaluation and local project recovery; [C30 workflow evidence](https://github.com/Parsa-Emami/Riskweft/blob/8ea21e08ca1efcd9a4050a56fde8df0e3572ef26/plans/commits/C30.md) (see [record](https://github.com/Parsa-Emami/Riskweft/blob/fbf191f3e543f220f678876db874ed3102607ed6/docs/evidence/C30.json)); not a v1 release or independent audit |
+| Threat modeling and security architecture | [RiskWeft](https://github.com/Parsa-Emami/Riskweft) — deterministic flow-rule evaluation and local project recovery; [C30 workflow evidence](https://github.com/Parsa-Emami/Riskweft/blob/8ea21e08ca1efcd9a4050a56fde8df0e3572ef26/plans/commits/C30.md) (see [record](https://github.com/Parsa-Emami/Riskweft/blob/fbf191f3e543f220f678876db874ed3102607ed6/docs/evidence/C30.json)); [published release](https://github.com/Parsa-Emami/Riskweft/releases/latest); historical C30 workflow evidence is not an independent audit |
 | Software supply chain security | [Attestara](https://github.com/Parsa-Emami/Attestara) — release evidence, SBOM validation and configurable signer trust |
 | Authorization and API security | [PolicyHelix](https://github.com/Parsa-Emami/Policyhelix) — policy evaluation; [AuthZProof](https://github.com/Parsa-Emami/AuthZProof) — offline authorization regression evidence, development foundation |
 | Cryptography and key management | [KeyHelix](https://github.com/Parsa-Emami/Keyhelix) — scoped secrets access and key rotation |
@@ -103,7 +105,7 @@ My work connects software engineering, backend architecture and application secu
 
 ## Open source contributions
 
-I maintain public repositories and publish source, documentation and release evidence. [Browse public repositories](https://github.com/Parsa-Emami?tab=repositories) · [Contribution activity](https://github.com/Parsa-Emami#contribution-activity) · [Search merged external pull requests](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AParsa-Emami+-user%3AParsa-Emami).
+I maintain public repositories and publish source, documentation and release evidence. [Browse public repositories](https://github.com/Parsa-Emami?tab=repositories) · [Contribution activity](https://github.com/Parsa-Emami#contribution-activity) · [Public OWASP ASVS clarification proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) (a discussion contribution, not a merged pull request).
 
 External adoption and independent review are not inferred from stars, commit counts or workflow badges.
 

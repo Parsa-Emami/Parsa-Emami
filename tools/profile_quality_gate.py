@@ -51,14 +51,25 @@ def run():
     require('Build with intent. Verify with evidence.' in public, 'Personal engineering signature missing')
     require(profile['site']['url'] in public and profile['professional']['resume'] in public, 'Public canonical links missing')
     require('](PROFILE-EVIDENCE.md)' in public, 'Detailed engineering evidence not linked')
+    showcase = json.loads((ROOT / 'data/showcase.json').read_text(encoding='utf-8'))
+    selected = public.split('## Selected work\n', 1)[1].split('## Open source & writing', 1)[0]
+    repo_names = re.findall(r'^- \*\*\[[^\]]+\]\(https://github.com/Parsa-Emami/([^)/]+)\)\*\*', selected, re.M)
+    require(repo_names == showcase['featured_order'] and len(set(repo_names)) == 6, 'Public showcase order drift')
+    require(public.startswith('# Parsa Emami\n\n**Software Engineer**'), 'Broad engineering identity missing')
+    require(public.index(showcase['first_action']) < public.index('<picture>'), 'Primary demo should precede artwork')
+    require(showcase['riskweft_release'] in selected, 'RiskWeft release missing')
+    for filename in ('PROJECTS.md', 'REPRODUCE.md'):
+        require(f']({filename})' in public, f'{filename} is not discoverable')
+        audit((ROOT / filename).read_text(encoding='utf-8'))
+
     public_audit = audit(public)
-    require(public_audit['image_count'] == 4, 'Public image count drift')
+    require(public_audit['image_count'] == 1, 'Public image count drift')
     assets = ROOT / 'assets/profile-v6'
     artwork = {}
     expected = {f'signature{"-mobile" if mobile else ""}-{theme}.svg' for theme in ('light', 'dark') for mobile in (False, True)} | {'attestara.svg', 'cipherlint.svg', 'demian.svg'}
     require({p.name for p in assets.glob('*.svg')} == expected, 'V6 artwork inventory drift')
     image_refs = [attrs[k] for tag, attrs in Elements(public).tags for k in ('src', 'srcset') if k in attrs]
-    require(set(image_refs) == {'assets/profile-v6/' + name for name in expected}, 'V6 must use all and only local artwork')
+    require(set(image_refs) == {'assets/profile-v6/' + name for name in expected if name.startswith('signature')}, 'Profile uses only the four local responsive signature variants')
     for name in sorted(expected):
         path = assets / name
         doc = ET.parse(path).getroot()
@@ -81,7 +92,7 @@ def run():
     readme = (ROOT / 'PROFILE-EVIDENCE.md').read_text(encoding='utf-8')
     visible = readme.split('<details>', 1)[0]
     require(re.findall(r'^## (.+)$', visible, re.M) == SECTIONS, 'V4 architecture drift')
-    require(cfg['featured_project_ids'] == PIN_ORDER, 'Featured/pin order drift')
+    require(cfg['featured_project_ids'] == PIN_ORDER, 'Historical evidence portfolio order drift')
     require(cfg['executive']['revision'] == '4.2.1', 'Revision mismatch')
     require(visible.index('[Résumé]') < 1700, 'Recruiter access moved')
     require(visible.count('/badge.svg?branch=main') == 11, 'Workflow evidence drift')
