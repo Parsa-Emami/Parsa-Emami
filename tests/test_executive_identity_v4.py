@@ -61,6 +61,6 @@ class ExecutiveIdentityTests(unittest.TestCase):
                         self.assertFalse(any(k.startswith('on') or k.endswith('href') for k in element.attrib))
 
     def test_generated_readme_is_current(self):
-        self.assertEqual(self.readme, (ROOT / 'README.md').read_text(encoding='utf-8'))
+        self.assertEqual(self.readme, (ROOT / 'PROFILE-EVIDENCE.md').read_text(encoding='utf-8'))
         self.assertGreater(audit(self.readme)['checked_links'], 60)
         self.assertNotIn('{{', self.visible)

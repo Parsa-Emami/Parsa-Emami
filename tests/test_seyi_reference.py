@@ -34,7 +34,7 @@ class SeyiReference(unittest.TestCase):
         cls.snapshot = json.loads((ROOT / 'data/seyi-reference.json').read_text())
 
     def test_rebuild_preserves_reference_and_six_clickable_projects(self):
-        self.assertEqual(self.document, (ROOT / 'README.md').read_text())
+        self.assertEqual(self.document, (ROOT / 'PROFILE-EVIDENCE.md').read_text())
         links = [a['href'] for tag, a in Elements(self.document).items if tag == 'a']
         self.assertEqual(links[0], self.profile["site"]["url"])
         archive_links = [a['href'] for tag, a in Elements(self.document.split('<details>', 1)[1]).items if tag == 'a']

@@ -91,7 +91,7 @@ class ProfessionalIdentityTests(unittest.TestCase):
         self.assertIn("source and asset notices", archive)
 
     def test_generated_output_and_readme_agree(self):
-        self.assertEqual(self.readme, (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.readme, (ROOT / 'PROFILE-EVIDENCE.md').read_text(encoding="utf-8"))
 
     def test_all_links_and_accessibility_can_be_checked_offline(self):
         stats = audit(self.readme)

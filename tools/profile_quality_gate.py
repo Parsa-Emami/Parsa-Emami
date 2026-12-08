@@ -43,7 +43,15 @@ def require(condition, message):
 def run():
     cfg = json.loads((ROOT / 'data/readme.json').read_text())
     profile = json.loads((ROOT / 'data/profile.json').read_text())
-    readme = (ROOT / 'README.md').read_text()
+    public = (ROOT / 'README.md').read_text(encoding='utf-8')
+    require(public == (ROOT / 'data/profile-readme.md').read_text(encoding='utf-8'), 'Public README differs from its source')
+    require(len(public) < 4000, 'Minimal profile exceeds size budget')
+    require('Parsa Emami' in public and 'Professional skills' in public, 'Public identity or skills missing')
+    require(profile['site']['url'] in public and profile['professional']['resume'] in public, 'Public canonical links missing')
+    require('](PROFILE-EVIDENCE.md)' in public, 'Detailed engineering evidence not linked')
+    public_audit = audit(public)
+    require(public_audit['image_count'] == 9, 'Public icon count drift')
+    readme = (ROOT / 'PROFILE-EVIDENCE.md').read_text(encoding='utf-8')
     visible = readme.split('<details>', 1)[0]
     require(re.findall(r'^## (.+)$', visible, re.M) == SECTIONS, 'V4 architecture drift')
     require(cfg['featured_project_ids'] == PIN_ORDER, 'Featured/pin order drift')
@@ -83,7 +91,7 @@ def run():
         image_sizes[item['local']] = len(data)
     active_bytes = sum(image_sizes.values()) + max(svg_sizes[k] for k in svg_sizes if k.startswith('hero')) + max(svg_sizes[k] for k in svg_sizes if k.startswith('architecture'))
     require(active_bytes <= BUDGET, f'Active artwork exceeds {BUDGET} bytes: {active_bytes}')
-    return {'status': 'pass', 'scope': 'repository-owned static checks only', 'active_artwork_bytes': active_bytes, 'budget_bytes': BUDGET, 'contrast_pairs': palette_results, 'svg_bytes': svg_sizes, 'screenshots_bytes': image_sizes, 'link_audit': result}
+    return {'status': 'pass', 'scope': 'repository-owned static checks only', 'active_artwork_bytes': active_bytes, 'budget_bytes': BUDGET, 'contrast_pairs': palette_results, 'svg_bytes': svg_sizes, 'screenshots_bytes': image_sizes, 'link_audit': result, 'public_readme_audit': public_audit}
 
 
 if __name__ == '__main__':

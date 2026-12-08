@@ -12,10 +12,6 @@ URL = 'https://github.com/Parsa-Emami'
 ATTESTARA = 'https://parsa-emami.github.io/Attestara/'
 
 
-def expected_suffix(width, scheme):
-    return ('-mobile' if width <= 640 else '') + '-' + scheme + '.svg'
-
-
 def run():
     OUTPUT.mkdir(exist_ok=True)
     results = []
@@ -29,10 +25,9 @@ def run():
                 filename = OUTPUT / f'{width}x{height}-{scheme}.png'
                 try:
                     response = page.goto(URL, wait_until='domcontentloaded', timeout=35_000)
-                    article = page.locator('.markdown-body').filter(has=page.get_by_role('heading', name='Professional value proposition', exact=True)).first
+                    article = page.locator('.markdown-body').filter(has=page.get_by_role('heading', name="Hi, I'm Parsa Emami 👋", exact=True)).first
                     article.wait_for(state='visible', timeout=20_000)
-                    hero = article.locator('picture img').first
-                    hero.wait_for(state='visible')
+                    article.get_by_text('Professional skills', exact=True).wait_for(state='visible')
                     row['http_status'] = response.status if response else None
                     row['title'] = article.locator('h1').first.inner_text()
                     row['metrics'] = article.evaluate("""async el => {
@@ -42,27 +37,17 @@ def run():
                       await document.fonts.ready;
                       const bounds = el.getBoundingClientRect();
                       const nodes = [...el.querySelectorAll('h1,h2,p,li,picture,img')].filter(n => n.getClientRects().length && !n.closest('details:not([open])') && !n.closest('table'));
-                      const picture = el.querySelector('picture');
-                      const img = picture?.querySelector('img');
-                      const sources = [...(picture?.querySelectorAll('source') || [])];
-                      const match = sources.find(n => !n.media || matchMedia(n.media).matches);
-                      const src = img?.currentSrc || '';
                       return {width: el.clientWidth, scrollWidth: el.scrollWidth,
                         overflowing: nodes.filter(n => n.getBoundingClientRect().right > bounds.right + 2 || n.getBoundingClientRect().left < bounds.left - 2).map(n => n.tagName),
                         imageFailures: imgs.filter(n => !n.complete || n.naturalWidth === 0).map(n => n.alt),
                         missingAlt: imgs.filter(n => !n.hasAttribute('alt')).length,
-                        heroSource: src, expectedSelectedSource: match?.srcset || img?.getAttribute('src') || '',
-                        heroIntrinsicWidth: img?.naturalWidth || 0,
+                        imageCount: imgs.length,
+                        skills: imgs.map(n => n.alt),
                         prefersDark: matchMedia('(prefers-color-scheme: dark)').matches};
                     }""")
-                    expected = expected_suffix(width, scheme)
                     metrics = row['metrics']
-                    selected = metrics['expectedSelectedSource'].split(' ')[0]
-                    actual = metrics['heroSource']
-                    direct = expected in actual
-                    proxy = actual.startswith('https://camo.githubusercontent.com/') and expected in selected and metrics['heroIntrinsicWidth'] == (420 if width <= 640 else 1120)
-                    row['source_check'] = 'direct' if direct else 'proxy-with-intrinsic-width' if proxy else 'mismatch'
-                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and expected in selected and (direct or proxy) and metrics['prefersDark'] == (scheme == 'dark'))
+                    expected_skills = {'PHP', 'Laravel', 'Go', 'JavaScript', 'TypeScript', 'Python'}
+                    row['passed'] = bool(row['http_status'] == 200 and 'Parsa Emami' in row['title'] and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt'] and metrics['imageCount'] == 9 and expected_skills <= set(metrics['skills']) and metrics['prefersDark'] == (scheme == 'dark'))
                     page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(filename), full_page=False, timeout=15000)
                 except Exception as exc:

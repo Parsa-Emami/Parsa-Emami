@@ -155,7 +155,8 @@ def render_hybrid(p):
 
 
 def build():
-    text = render(C.load_readme_profile(), C.load_contributions())
+    # The public profile is intentionally concise; the detailed evidence renderer is retained.
+    text = (ROOT / 'data/profile-readme.md').read_text(encoding='utf-8')
     (ROOT / 'README.md').write_text(text, encoding='utf-8')
     print('readme: wrote README.md')
 

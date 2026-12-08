@@ -16,6 +16,11 @@ class ProfileQualityTests(unittest.TestCase):
         self.assertLessEqual(result['active_artwork_bytes'], result['budget_bytes'])
         self.assertEqual(len(result['contrast_pairs']), 12)
 
+    def test_minimal_public_profile(self):
+        result = run()
+        self.assertEqual(result['public_readme_audit']['image_count'], 9)
+        self.assertGreaterEqual(result['public_readme_audit']['checked_links'], 15)
+
     def test_contrast_threshold(self):
         self.assertAlmostEqual(contrast('#000000', '#ffffff'), 21)
         self.assertLess(contrast('#c94040', '#f5f4ef'), 4.5)
