@@ -50,11 +50,11 @@ The browser viewer inspects passport claims; verification runs in the Linux CLI.
 
 ### [RiskWeft](https://github.com/Parsa-Emami/Riskweft)
 
-Local-first threat modeling · C30 workflow evidence
+Released v1.0.0 · local-first threat modeling
 
 A browser-local threat modeling workspace with deterministic flow-rule evaluation, explained findings, threat review, immutable revisions and portable project archives. C30 records a clean-clone workflow and restart/restore.
 
-C30 is repository-owned evidence for a tested local Chromium workflow, not a published v1 or independent security audit.
+C30 is historical repository-owned workflow evidence. v1.0.0 was published separately. Neither establishes independent security audit or production adoption.
 
 [Project notes](https://parsaaemm.dev/projects/riskweft/)
 
