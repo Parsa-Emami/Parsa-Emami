@@ -2,7 +2,9 @@
 
 **Software Engineer**
 
-I build web products and developer tools, from user-facing interfaces to APIs and release pipelines. I use security engineering to make changes easier to verify and failures easier to diagnose.
+I build production Laravel backends and developer tools. My work spans APIs, queues, and release pipelines, with application security and testable authorization as part of the design.
+
+**پارسا امامی | مهندس نرم‌افزار** · بک‌اند، Laravel و امنیت نرم‌افزار · [معرفی فارسی](https://parsaaemm.dev/fa/)
 
 **[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Read a case study](https://parsaaemm.dev/projects/attestara/) · [Contribute](#open-source--writing)
 
