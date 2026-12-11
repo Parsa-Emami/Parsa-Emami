@@ -5,6 +5,7 @@ Start with a demo or a specific task. A public repository, a release, an indepen
 | Project | Try it | Contribute |
 | --- | --- | --- |
 | Attestara | [Passport viewer](https://parsa-emami.github.io/Attestara/#passport) · [60-second walkthrough](REPRODUCE.md) · [Linux release](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0) | [Viewer feedback](https://github.com/Parsa-Emami/Attestara/discussions/24) |
+| Backend Failure Atlas | [Duplicate-payment demo](https://parsa-emami.github.io/backend-failure-atlas/cases/bfa-001-duplicate-payment/index.html) (preview) | [Report a clean-checkout test](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [Contributing guide](https://github.com/Parsa-Emami/backend-failure-atlas/blob/main/CONTRIBUTING.md) |
 | RiskWeft | [v1.0.0 and installation](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0) | [Document a trust-boundary comparison](https://github.com/Parsa-Emami/Riskweft/issues/53) |
 | Mastery Lab | [Live lab](https://parsa-emami.github.io/problem-solving-mastery/) · [Networking track](https://parsa-emami.github.io/problem-solving-mastery/#devops/network) | [Issues](https://github.com/Parsa-Emami/problem-solving-mastery/issues) |
 | SchemaRehearsal | [Experimental quickstart](https://github.com/Parsa-Emami/schema-rehearsal#quickstart) | [Starter issues](https://github.com/Parsa-Emami/schema-rehearsal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) |
