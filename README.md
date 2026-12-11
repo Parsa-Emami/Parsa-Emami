@@ -36,6 +36,10 @@ Product engineering · System design · Testing and delivery · Application secu
 
 ## Open source & writing
 
-Start with a [RiskWeft starter issue](https://github.com/Parsa-Emami/Riskweft/issues/53) or [Attestara's independent evaluation guide](REPRODUCE.md). For external work, see my [public OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630).
+Try the [Attestara walkthrough](REPRODUCE.md) and [tell me what was unclear](https://github.com/Parsa-Emami/Attestara/discussions/24), or [run a Backend Failure Atlas lab from a clean checkout and share the result](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7). A failed setup is useful feedback, too.
+
+Want to help build? [Pick a starter task](PROJECTS.md), comment before starting, and send a focused PR from your fork. If a repo helped you, a star is welcome. [Follow me on GitHub](https://github.com/Parsa-Emami) for my next projects.
+
+For external work, see my [public OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630).
 
 [Technical notes](https://parsaaemm.dev/writing/) · [All public repositories](https://github.com/Parsa-Emami?tab=repositories)
