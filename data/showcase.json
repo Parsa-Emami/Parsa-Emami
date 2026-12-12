@@ -1,12 +1,19 @@
 {
-  "featured_order": [
-    "Attestara",
-    "Riskweft",
-    "problem-solving-mastery",
-    "schema-rehearsal",
-    "Miragemesh",
-    "Demian"
-  ],
+  "featured_order": ["Demian", "Attestara", "backend-failure-atlas"],
+  "pin_target_order": ["Demian", "Attestara", "backend-failure-atlas", "Riskweft", "Miragemesh", "schema-rehearsal"],
+  "pin_notes": {
+    "Cipherlint": "Use MirageMesh until CipherLint has a public release.",
+    "schema-rehearsal": "Keep as an explicitly experimental companion, not a released flagship."
+  },
   "first_action": "https://parsa-emami.github.io/Attestara/#passport",
-  "riskweft_release": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0"
+  "riskweft_release": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0",
+  "capture": {
+    "path": "assets/profile-v7/demian-practice.webp",
+    "alt": "Demian's pixel-art café with characters and on-screen movement controls. Open the unranked practice demo.",
+    "source_path": "assets/engineering-identity-v4.1/demian-world.png",
+    "source_blob": "e255ad961346ab55a378da17f744095e556d2308",
+    "sha256": "ab2f525bc59fe567b6364f32272243e7787cc72fdc9a082fa1ce9f0fe8267f80",
+    "width": 720,
+    "height": 500
+  }
 }

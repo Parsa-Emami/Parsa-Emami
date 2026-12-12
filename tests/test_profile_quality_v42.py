@@ -18,7 +18,7 @@ class ProfileQualityTests(unittest.TestCase):
 
     def test_minimal_public_profile(self):
         result = run()
-        self.assertEqual(result['public_readme_audit']['image_count'], 1)
+        self.assertEqual(result['public_readme_audit']['image_count'], 2)
         self.assertEqual(result['public_readme_audit']['local_artwork_count'], 7)
         self.assertLessEqual(result['public_readme_audit']['artwork_bytes'], 20000)
         self.assertGreaterEqual(result['public_readme_audit']['checked_links'], 15)
@@ -30,7 +30,9 @@ class ProfileQualityTests(unittest.TestCase):
         self.assertIn('## Open source & writing', public)
         self.assertTrue(public.startswith('# Parsa Emami\n\n**Software Engineer**'))
         self.assertLess(public.index('#passport'), public.index('<picture>'))
-        self.assertIn('Published v1.0.0', public)
+        self.assertIn('Get v1.0.0', public)
+        self.assertIn('not a tagged release', public)
+        self.assertLessEqual(result['public_readme_audit']['capture_bytes'], 45000)
         self.assertIn('[More projects and starter issues](PROJECTS.md)', public)
         self.assertIn('The viewer displays claims', public)
 
