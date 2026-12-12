@@ -26,3 +26,5 @@ Review CipherLint after its formal publication; do not label SchemaRehearsal sta
 - Edit [the source Markdown](../data/profile-readme.md), regenerate with `python scripts/build.py --only readme`, then run `python tools/profile_quality_gate.py` and `python -m unittest discover -s tests`. Account settings still require on-site verification.
 - The browser gate checks rendered image sources and overflow on eight viewport widths in both color schemes. Those checks are not a timed review by an independent recruiter.
 - To roll back the public Markdown, revert the V7 commit and rerun the gates. Revert the Bio or pinned items separately in GitHub profile settings, never by force-pushing.
+
+[Code quality standard (days 36–40)](code-quality-v7.md)
