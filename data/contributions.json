@@ -1,30 +1,26 @@
 {
  "username": "Parsa-Emami",
- "generated_at": "2026-12-11T19:27:25+00:00",
+ "generated_at": "2026-12-12T08:13:18+00:00",
  "range": {
-  "start": "2025-12-12",
-  "end": "2026-12-11"
+  "start": "2025-12-13",
+  "end": "2026-12-12"
  },
- "total_contributions": 3433,
- "active_days": 80,
- "current_streak": 39,
- "longest_streak": 39,
+ "total_contributions": 3454,
+ "active_days": 81,
+ "current_streak": 40,
+ "longest_streak": 40,
  "best_day": {
   "date": "2026-12-07",
   "count": 736
  },
  "sources": {
   "calendar": {
-   "Parsa-Emami": 3259,
+   "Parsa-Emami": 3280,
    "parsaemm": 1
   },
-  "repo_commits": 2139
+  "repo_commits": 2141
  },
  "days": [
-  {
-   "date": "2025-12-12",
-   "count": 0
-  },
   {
    "date": "2025-12-13",
    "count": 0
@@ -1479,7 +1475,11 @@
   },
   {
    "date": "2026-12-11",
-   "count": 23
+   "count": 33
+  },
+  {
+   "date": "2026-12-12",
+   "count": 11
   }
  ]
 }
