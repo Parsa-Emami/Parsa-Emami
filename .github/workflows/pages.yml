@@ -1,7 +1,5 @@
 name: Deploy site
 
-# Publishes ./site to GitHub Pages. One-time setup:
-#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
 on:
   workflow_run:
     workflows: ["Update profile"]
@@ -9,52 +7,91 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "tools/pages_bundle.py", "tests/test_pages_bundle.py", ".github/workflows/pages.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["site/**", "tools/pages_bundle.py", "tests/test_pages_bundle.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  prepare:
     if: >-
-      github.ref == 'refs/heads/main' &&
+      github.event_name == 'pull_request' ||
+      (github.repository == 'Parsa-Emami/Parsa-Emami' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
-      github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request'))
+      github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request')))
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      source: ${{ steps.package.outputs.source }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify the exact snapshot before packaging
         run: |
+          set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 tools/profile_quality_gate.py
+          python3 -m unittest discover -s tests -p 'test_pages_bundle.py' -v
           node --test tests/theme.test.cjs
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+      - name: Package exact-SHA Pages source and integrity index
+        id: package
+        run: |
+          set -euo pipefail
+          python3 tools/pages_bundle.py pack site "$RUNNER_TEMP/pages-ready" "$GITHUB_SHA"
+          echo "source=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: site
-      - name: Check whether this snapshot is still current
+          name: profile-pages-source-${{ github.sha }}
+          path: ${{ runner.temp }}/pages-ready/published-build.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        if: github.event_name != 'pull_request'
+        with:
+          path: ${{ runner.temp }}/pages-ready
+
+  deploy:
+    if: github.repository == 'Parsa-Emami/Parsa-Emami' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    outputs:
+      published: ${{ steps.deployment.outcome == 'success' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check whether the verified snapshot is still current
         id: revision
         env:
           GH_TOKEN: ${{ github.token }}
+          VERIFIED_SOURCE: ${{ needs.prepare.outputs.source }}
         run: |
           set -euo pipefail
+          test "$VERIFIED_SOURCE" = "$GITHUB_SHA"
           head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
-          if [[ "$head" == "$GITHUB_SHA" ]]; then
+          if [[ "$head" == "$VERIFIED_SOURCE" ]]; then
             echo 'current=true' >> "$GITHUB_OUTPUT"
           else
             echo "::notice::Main advanced while the Pages artifact was prepared. This snapshot was superseded."
@@ -65,3 +102,35 @@ jobs:
       - name: Record the deployed source
         if: steps.deployment.outcome == 'success'
         run: printf 'Published revision `%s` to the public profile mirror.\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  smoke:
+    if: needs.deploy.outputs.published == 'true'
+    needs: [prepare, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.prepare.outputs.source }}
+          persist-credentials: false
+      - name: Confirm public source SHA and homepage bytes
+        env:
+          EXPECTED_SOURCE: ${{ needs.prepare.outputs.source }}
+          PUBLIC_PAGES: https://parsa-emami.github.io/Parsa-Emami
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error --proto '=https' --max-time 12 "$PUBLIC_PAGES/published-build.json?rev=$EXPECTED_SOURCE" -o "$work/manifest" &&
+              curl --fail --silent --show-error --proto '=https' --max-time 12 "$PUBLIC_PAGES/?rev=$EXPECTED_SOURCE" -o "$work/home" &&
+              python3 tools/pages_bundle.py smoke "$work/manifest" "$work/home" "$EXPECTED_SOURCE"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The deployed app did not return the expected SHA and homepage bytes."
+          exit 1
