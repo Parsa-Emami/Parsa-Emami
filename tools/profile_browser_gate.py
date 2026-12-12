@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'profile-qa'
 URL = 'https://github.com/Parsa-Emami'
 ATTESTARA = 'https://parsa-emami.github.io/Attestara/'
+SHOWCASE = json.loads((ROOT / 'data/showcase.json').read_text(encoding='utf-8'))
 
 
 def run():
@@ -60,16 +61,16 @@ def run():
                         prefersDark: matchMedia('(prefers-color-scheme: dark)').matches};
                     }""")
                     metrics = row['metrics']
-                    expected_alt = ['Build with intent. Verify with evidence. PE monogram.']
+                    expected_alt = ['Build with intent. Verify with evidence. PE monogram.', SHOWCASE['capture']['alt']]
                     expected_width = 360 if width <= 640 else 760
-                    featured = ['Attestara', 'RiskWeft', 'Mastery Lab', 'SchemaRehearsal', 'MirageMesh', 'Demian']
-                    required_links = {'Portfolio', 'Résumé', 'LinkedIn', 'Engineering evidence',
-                                      "Attestara's independent evaluation guide", 'public OWASP ASVS proposal'}
+                    featured = ['Demian', 'Attestara', 'Backend Failure Atlas']
+                    required_links = {'Portfolio', 'Résumé', 'LinkedIn / Contact', 'Engineering evidence',
+                                      'Run the Attestara walkthrough', 'OWASP ASVS proposal'}
                     links = metrics['links']
                     row['passed'] = bool(
                         row['http_status'] == 200 and row['title'] == 'Parsa Emami'
                         and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt']
-                        and metrics['imageCount'] == 1 and metrics['skills'] == expected_alt
+                        and metrics['imageCount'] == 2 and metrics['skills'] == expected_alt
                         and required_links <= set(links) and [link for link in links if link in featured] == featured
                         and metrics['heroWidth'] == expected_width and metrics['heroMatchesSource']
                         and metrics['prefersDark'] == (scheme == 'dark') and metrics['demoBeforeHero']

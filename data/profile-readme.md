@@ -2,13 +2,9 @@
 
 **Software Engineer**
 
-I build production Laravel backends and developer tools. My work spans APIs, queues, and release pipelines, with application security and testable authorization as part of the design.
+I build production Laravel backends and developer tools. I focus on tenant boundaries, API reliability, and building application security into delivery.
 
-**پارسا امامی | مهندس نرم‌افزار** · بک‌اند، Laravel و امنیت نرم‌افزار · [معرفی فارسی](https://parsaaemm.dev/fa/)
-
-**[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Read a case study](https://parsaaemm.dev/projects/attestara/) · [Contribute](#open-source--writing)
-
-[Portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/)
+**[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn / Contact](https://www.linkedin.com/in/parsaaemm/)
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-v6/signature-mobile-dark.svg">
@@ -17,29 +13,22 @@ I build production Laravel backends and developer tools. My work spans APIs, que
   <img src="assets/profile-v6/signature-light.svg" alt="Build with intent. Verify with evidence. PE monogram." width="100%">
 </picture>
 
-## Engineering focus
-
-Product engineering · System design · Testing and delivery · Application security
-
-`PHP / Laravel` · `Go` · `TypeScript / React` · `Python`
-
 ## Selected work
 
-- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — [Open the viewer](https://parsa-emami.github.io/Attestara/#passport) and inspect the [example passport](https://parsa-emami.github.io/Attestara/example-passport.json). Look for separate policy, integrity and signer-trust results. The viewer displays claims; the [local release](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0) verifies them.
-- **[RiskWeft](https://github.com/Parsa-Emami/Riskweft)** — Compare architecture revisions and see why a finding changed. [Published v1.0.0](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0).
-- **[Mastery Lab](https://github.com/Parsa-Emami/problem-solving-mastery)** — [Open the app](https://parsa-emami.github.io/problem-solving-mastery/) for interactive engineering practice, including [DevOps 60](https://parsa-emami.github.io/problem-solving-mastery/#devops/workspace).
-- **[SchemaRehearsal](https://github.com/Parsa-Emami/schema-rehearsal)** — [Try the experimental offline example](https://github.com/Parsa-Emami/schema-rehearsal#quickstart): a migration can succeed while breaking an older client.
-- **[MirageMesh](https://github.com/Parsa-Emami/Miragemesh)** — [Open the browser workspace](https://parsa-emami.github.io/Miragemesh/) to inspect sample defensive event evidence; the engine runs locally.
-- **[Demian](https://github.com/Parsa-Emami/Demian)** — Browser games and competition systems. [Join the mobile playtest](https://github.com/Parsa-Emami/Demian/discussions/239).
+- **[Demian](https://github.com/Parsa-Emami/Demian)** — Laravel backend and a mobile-first café arcade. [Play the unranked demo](https://parsa-emami.github.io/Demian/) · [Read the isolated backend test](https://github.com/Parsa-Emami/Demian/actions/runs/48934572294). Practice is public; the CI result is not production capacity or approval for real prizes.
+- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — Go CLI and browser viewer for release evidence. [Open the passport](https://parsa-emami.github.io/Attestara/#passport) · [Read the case study](https://parsaaemm.dev/projects/attestara/) · [Get v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). The viewer displays claims; the local CLI verifies file bytes and signer trust.
+- **[Backend Failure Atlas](https://github.com/Parsa-Emami/backend-failure-atlas)** — Runnable reliability lessons. The same duplicate-payment check shows three ledger entries before the fix and one after. [See both results](https://parsa-emami.github.io/backend-failure-atlas/cases/bfa-001-duplicate-payment/index.html) · [Read the release gates](https://github.com/Parsa-Emami/backend-failure-atlas/blob/main/docs/ROADMAP.md). Public preview, not a tagged release.
 
-[Engineering evidence](PROFILE-EVIDENCE.md) · [More projects and starter issues](PROJECTS.md)
+<a href="https://parsa-emami.github.io/Demian/"><img src="assets/profile-v7/demian-practice.webp" alt="Demian's pixel-art café with characters and on-screen movement controls. Open the unranked practice demo." width="584"></a>
+
+## Engineering focus
+
+- **Production work:** Laravel APIs, queues, tenant isolation and safe refactoring. [Laravel tenant-isolation notes](https://parsaaemm.dev/writing/laravel-tenant-isolation/).
+- **Public evidence:** [Engineering evidence](PROFILE-EVIDENCE.md) · [RiskWeft v1.0.0](https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0) · [More projects and starter issues](PROJECTS.md).
+- `PHP / Laravel` · `Go` · `TypeScript / React` · `Python`
 
 ## Open source & writing
 
-Try the [Attestara walkthrough](REPRODUCE.md) and [tell me what was unclear](https://github.com/Parsa-Emami/Attestara/discussions/24), or [run a Backend Failure Atlas lab from a clean checkout and share the result](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7). A failed setup is useful feedback, too.
+[Run the Attestara walkthrough](REPRODUCE.md) · [Test an Atlas lab](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [Technical writing](https://parsaaemm.dev/writing/)
 
-Want to help build? [Pick a starter task](PROJECTS.md), comment before starting, and send a focused PR from your fork. If a repo helped you, a star is welcome. [Follow me on GitHub](https://github.com/Parsa-Emami) for my next projects.
-
-For external work, see my [public OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630).
-
-[Technical notes](https://parsaaemm.dev/writing/) · [All public repositories](https://github.com/Parsa-Emami?tab=repositories)
+**پارسا امامی | مهندس نرم‌افزار** · [معرفی فارسی](https://parsaaemm.dev/fa/)

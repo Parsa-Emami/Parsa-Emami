@@ -47,29 +47,41 @@ def run():
     require(public == (ROOT / 'data/profile-readme.md').read_text(encoding='utf-8'), 'Public README differs from its source')
     require(len(public) < 4000, 'Minimal profile exceeds size budget')
     require(public.startswith('# Parsa Emami\n'), 'Public identity missing')
-    require(re.findall(r'^## (.+)$', public, re.M) == ['Engineering focus', 'Selected work', 'Open source & writing'], 'Public section order drift')
+    require(re.findall(r'^## (.+)$', public, re.M) == ['Selected work', 'Engineering focus', 'Open source & writing'], 'Public section order drift')
     require('Build with intent. Verify with evidence.' in public, 'Personal engineering signature missing')
     require(profile['site']['url'] in public and profile['professional']['resume'] in public, 'Public canonical links missing')
     require('](PROFILE-EVIDENCE.md)' in public, 'Detailed engineering evidence not linked')
     showcase = json.loads((ROOT / 'data/showcase.json').read_text(encoding='utf-8'))
-    selected = public.split('## Selected work\n', 1)[1].split('## Open source & writing', 1)[0]
+    selected = public.split('## Selected work\n', 1)[1].split('## Engineering focus', 1)[0]
     repo_names = re.findall(r'^- \*\*\[[^\]]+\]\(https://github.com/Parsa-Emami/([^)/]+)\)\*\*', selected, re.M)
-    require(repo_names == showcase['featured_order'] and len(set(repo_names)) == 6, 'Public showcase order drift')
+    require(repo_names == showcase['featured_order'] and len(set(repo_names)) == 3, 'Public showcase order drift')
     require(public.startswith('# Parsa Emami\n\n**Software Engineer**'), 'Broad engineering identity missing')
     require(public.index(showcase['first_action']) < public.index('<picture>'), 'Primary demo should precede artwork')
-    require(showcase['riskweft_release'] in selected, 'RiskWeft release missing')
+    require(showcase['riskweft_release'] in public and showcase['riskweft_release'] not in selected, 'RiskWeft belongs outside the lead showcase')
+    pins = showcase['pin_target_order']
+    require(pins[:3] == repo_names and len(set(pins)) == 6, 'Pin target must lead with the three featured repos')
+    require(all(word in selected for word in ('unranked', 'not production capacity', 'three ledger entries', 'not a tagged release')), 'Flagship evidence scope missing')
     for filename in ('PROJECTS.md', 'REPRODUCE.md'):
         require(f']({filename})' in public, f'{filename} is not discoverable')
         audit((ROOT / filename).read_text(encoding='utf-8'))
 
     public_audit = audit(public)
-    require(public_audit['image_count'] == 1, 'Public image count drift')
+    require(public_audit['image_count'] == 2, 'Public image count drift')
     assets = ROOT / 'assets/profile-v6'
     artwork = {}
     expected = {f'signature{"-mobile" if mobile else ""}-{theme}.svg' for theme in ('light', 'dark') for mobile in (False, True)} | {'attestara.svg', 'cipherlint.svg', 'demian.svg'}
     require({p.name for p in assets.glob('*.svg')} == expected, 'V6 artwork inventory drift')
     image_refs = [attrs[k] for tag, attrs in Elements(public).tags for k in ('src', 'srcset') if k in attrs]
-    require(set(image_refs) == {'assets/profile-v6/' + name for name in expected if name.startswith('signature')}, 'Profile uses only the four local responsive signature variants')
+    capture = showcase['capture']
+    require(set(image_refs) == {'assets/profile-v6/' + name for name in expected if name.startswith('signature')} | {capture['path']}, 'Profile image references drift')
+    picture = (ROOT / capture['path']).read_bytes()
+    source = (ROOT / capture['source_path']).read_bytes()
+    source_blob = b'blob ' + str(len(source)).encode() + b'\0' + source
+    require(hashlib.sha1(source_blob).hexdigest() == capture['source_blob'], 'Demian screenshot source changed')
+    require(hashlib.sha256(picture).hexdigest() == capture['sha256'], 'Demian screenshot derivative changed')
+    require(len(picture) <= 45000, 'Demian screenshot exceeds its 45 KB budget')
+    require(any(tag == 'img' and attrs.get('src') == capture['path'] and attrs.get('alt') == capture['alt'] for tag, attrs in Elements(public).tags), 'Demian screenshot accessibility drift')
+    public_audit['capture_bytes'] = len(picture)
     for name in sorted(expected):
         path = assets / name
         doc = ET.parse(path).getroot()
