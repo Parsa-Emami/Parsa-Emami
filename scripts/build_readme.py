@@ -75,7 +75,7 @@ def render_reference(p):
                 '</picture></a>')
 
     # The most prominent visual on the GitHub profile should lead to the owned canonical site.
-    images = [visual('hero', p['person']['name']+' — software engineer and security architect. Open the official portfolio.', p['site']['url'])]
+    images = [visual('hero', p['person']['name']+' — '+p['person']['role']+'. Open the official portfolio.', p['site']['url'])]
     for number, project in enumerate(data['projects'], 1):
         if number == 5:
             images.append(visual('repositories', f'Public repositories. {data["name"]} shares {data["totals"]["public_repositories"]} public repositories in the reference snapshot. Explore all projects.', data['repositories_url']))

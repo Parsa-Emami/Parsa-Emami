@@ -15,8 +15,8 @@ I build production Laravel backends and developer tools. I focus on tenant bound
 
 ## Selected work
 
+- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — **Start here.** Go CLI and browser viewer for release evidence. [Open the passport](https://parsa-emami.github.io/Attestara/#passport) · [Read the case study](https://parsaaemm.dev/projects/attestara/) · [Get v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). The viewer displays claims; the local CLI verifies file bytes and signer trust.
 - **[Demian](https://github.com/Parsa-Emami/Demian)** — Laravel backend and a mobile-first café arcade. [Play the unranked demo](https://parsa-emami.github.io/Demian/) · [Read the isolated backend test](https://github.com/Parsa-Emami/Demian/actions/runs/48934572294). Practice is public; the CI result is not production capacity or approval for real prizes.
-- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — Go CLI and browser viewer for release evidence. [Open the passport](https://parsa-emami.github.io/Attestara/#passport) · [Read the case study](https://parsaaemm.dev/projects/attestara/) · [Get v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). The viewer displays claims; the local CLI verifies file bytes and signer trust.
 - **[Backend Failure Atlas](https://github.com/Parsa-Emami/backend-failure-atlas)** — Runnable reliability lessons. The same duplicate-payment check shows three ledger entries before the fix and one after. [See both results](https://parsa-emami.github.io/backend-failure-atlas/cases/bfa-001-duplicate-payment/index.html) · [Read the release gates](https://github.com/Parsa-Emami/backend-failure-atlas/blob/main/docs/ROADMAP.md). Public preview, not a tagged release.
 
 <a href="https://parsa-emami.github.io/Demian/"><img src="assets/profile-v7/demian-practice.webp" alt="Demian's pixel-art café with characters and on-screen movement controls. Open the unranked practice demo." width="584"></a>
@@ -29,6 +29,6 @@ I build production Laravel backends and developer tools. I focus on tenant bound
 
 ## Open source & writing
 
-[Run the Attestara walkthrough](REPRODUCE.md) · [Test an Atlas lab](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [Technical writing](https://parsaaemm.dev/writing/)
+[Run the Attestara walkthrough](REPRODUCE.md) · [Test an Atlas lab](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [ASVS translation-validator report (open)](https://github.com/OWASP/ASVS/issues/3478) · [Technical writing](https://parsaaemm.dev/writing/)
 
 **پارسا امامی | مهندس نرم‌افزار** · [معرفی فارسی](https://parsaaemm.dev/fa/)

@@ -3,7 +3,8 @@
     "name": "Parsa Emami",
     "username": "Parsa-Emami",
     "brand": "parsaaemm",
-    "role": "Software Engineer · Security Architect",
+    "role": "Software Engineer",
+    "specialization": "Backend engineering and application security",
     "perspective": "A red team perspective.",
     "location": "Babol, Iran",
     "email": "parsa.emm@gmail.com",
@@ -18,8 +19,8 @@
     "portfolio": "https://parsaaemm.dev/",
     "pages_url": "https://parsa-emami.github.io/Parsa-Emami/",
     "repo": "Parsa-Emami/Parsa-Emami",
-    "title": "Parsa Emami — Software Engineer & Security Architect",
-    "description": "Software engineer, security architect and red teamer. I build considered software, question its assumptions and care about the details between.",
+    "title": "Parsa Emami — Software Engineer",
+    "description": "Parsa Emami builds Laravel backend systems and developer tools, with a focus on application security and engineering evidence.",
     "locale": "en_US"
   },
   "design": {

@@ -1,8 +1,8 @@
 # Inspect one Attestara passport
 
 1. Open the [public Passport viewer](https://parsa-emami.github.io/Attestara/#passport).
-2. Save the [bundled example passport](https://parsa-emami.github.io/Attestara/example-passport.json), then select it in the viewer. The browser reads the file locally.
-3. Find the reported policy result, file-integrity result and signer-trust result. Check that the UI distinguishes those fields from **independent verification**: the Pages viewer displays claims and never runs Attestara's Go verifier.
+2. In the viewer, choose **Load example**. If that button is unavailable, save the [bundled example passport](https://parsa-emami.github.io/Attestara/example-passport.json) and select it in the viewer. The browser reads that file locally.
+3. Expect **Reported policy: pass**, **Byte integrity: Not checked**, and **Signer trust: Not checked**. The overall assessment is **Unverified**. The Pages viewer displays claims and never runs Attestara's Go verifier.
 
 For actual verification, use the [v1.0.0 Linux release](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0) and the [synthetic CLI walkthrough](https://github.com/Parsa-Emami/Attestara/blob/main/docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript). The CLI example checks a valid fixture and then a modified artifact with distinct outcomes.
 

@@ -1,6 +1,6 @@
 # Parsa Emami
 
-Software engineer, security architect and red teamer. I build considered software, question its assumptions and care about the details between.
+Parsa Emami builds Laravel backend systems and developer tools, with a focus on application security and engineering evidence.
 
 - [Canonical website](https://parsaaemm.dev/)
 - [Text profile](index.md)

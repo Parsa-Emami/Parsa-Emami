@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -64,11 +65,11 @@ class ProfessionalIdentityTests(unittest.TestCase):
         self.assertEqual(len(self.settings["featured_project_ids"]), 6)
         self.assertEqual(content.load_profile()["site"]["url"], "https://parsaaemm.dev/")
         self.assertEqual(content.load_profile()["person"]["role"],
-                         "Software Engineer · Security Architect")
+                         "Software Engineer")
 
     def test_visible_identity_and_career_targets_are_clear(self):
         self.assertIn("# Parsa Emami · پارسا امامی", self.visible)
-        self.assertIn("Software Engineer · Security Architect", self.visible)
+        self.assertIn("**Software Engineer**", self.visible)
         self.assertIn("Netherlands", self.visible)
         self.assertIn("Currently working as a Software Engineer.", self.visible)
         self.assertIn("technical exchange and professional relationships", self.visible)
@@ -79,6 +80,35 @@ class ProfessionalIdentityTests(unittest.TestCase):
             self.assertIn(url, self.visible)
         self.assertIn("### Engineering focus", self.visible)
         self.assertNotIn("Rape2Arsalan", self.visible)
+
+    def test_mirror_primary_identity_agrees_across_public_formats(self):
+        profile = content.load_profile()
+        site = ROOT / 'site'
+        html = (site / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<title>Parsa Emami — Software Engineer</title>', html)
+        self.assertIn('property="og:title" content="Parsa Emami — Software Engineer"', html)
+        self.assertIn('<p>Software Engineer</p><small>Backend engineering and application security.', html)
+        meta = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        self.assertIsNotNone(meta)
+        data = json.loads(meta.group(1))
+        self.assertEqual(data['jobTitle'], profile['person']['role'])
+        self.assertEqual(data['url'], 'https://parsaaemm.dev/')
+        self.assertIn('<meta name="robots" content="noindex,follow">', html)
+        self.assertIn('<link rel="canonical" href="https://parsaaemm.dev/">', html)
+        self.assertIn('\nSoftware Engineer\n', (site / 'index.md').read_text(encoding='utf-8'))
+        self.assertIn('**Cyber Security Architect · Freelance**',
+                      (site / 'index.md').read_text(encoding='utf-8'))
+        self.assertIn(profile['site']['description'], (site / 'llms.txt').read_text(encoding='utf-8'))
+
+    def test_public_start_here_matches_first_selected_project(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        source = (ROOT / 'data' / 'profile-readme.md').read_text(encoding='utf-8')
+        self.assertEqual(readme, source)
+        self.assertIn('[Try the Attestara demo]', readme)
+        work = readme.split('## Selected work\n', 1)[1].lstrip().splitlines()
+        self.assertTrue(work[0].startswith('- **[Attestara]('))
+        self.assertIn('**Start here.**', work[0])
+        self.assertIn('[ASVS translation-validator report (open)]', readme)
 
     def test_archived_visual_reference_does_not_masquerade_as_current_stats(self):
         self.assertEqual(self.visible.count("<picture>"), 2)
