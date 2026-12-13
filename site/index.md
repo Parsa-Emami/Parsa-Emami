@@ -1,6 +1,6 @@
 # Parsa Emami
 
-Software Engineer · Security Architect
+Software Engineer
 
 I build considered software. Then question the assumptions holding it together.
 

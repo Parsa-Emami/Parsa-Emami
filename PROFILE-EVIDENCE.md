@@ -1,6 +1,6 @@
 # Parsa Emami · پارسا امامی
 
-**Software Engineer · Security Architect**
+**Software Engineer**
 
 <p align="center"><a href="https://parsaaemm.dev/"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/hero-mobile-dark.svg"><source media="(max-width: 640px)" srcset="assets/engineering-identity-v4.1/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-identity-v4.1/hero-dark.svg"><img src="assets/engineering-identity-v4.1/hero-light.svg" alt="Parsa Emami — build with intent, verify with evidence. Official portfolio." width="100%"></picture></a></p>
 

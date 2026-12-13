@@ -1,6 +1,6 @@
 {
-  "featured_order": ["Demian", "Attestara", "backend-failure-atlas"],
-  "pin_target_order": ["Demian", "Attestara", "backend-failure-atlas", "Riskweft", "Miragemesh", "schema-rehearsal"],
+  "featured_order": ["Attestara", "Demian", "backend-failure-atlas"],
+  "pin_target_order": ["Attestara", "Demian", "backend-failure-atlas", "Riskweft", "Miragemesh", "schema-rehearsal"],
   "pin_notes": {
     "Cipherlint": "Use MirageMesh until CipherLint has a public release.",
     "schema-rehearsal": "Keep as an explicitly experimental companion, not a released flagship."

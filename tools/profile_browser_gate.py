@@ -63,7 +63,7 @@ def run():
                     metrics = row['metrics']
                     expected_alt = ['Build with intent. Verify with evidence. PE monogram.', SHOWCASE['capture']['alt']]
                     expected_width = 360 if width <= 640 else 760
-                    featured = ['Demian', 'Attestara', 'Backend Failure Atlas']
+                    featured = ['Attestara', 'Demian', 'Backend Failure Atlas']
                     required_links = {'Portfolio', 'Résumé', 'LinkedIn / Contact', 'Engineering evidence',
                                       'Run the Attestara walkthrough', 'OWASP ASVS proposal'}
                     links = metrics['links']
