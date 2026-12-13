@@ -28,3 +28,5 @@ Review CipherLint after its formal publication; do not label SchemaRehearsal sta
 - To roll back the public Markdown, revert the V7 commit and rerun the gates. Revert the Bio or pinned items separately in GitHub profile settings, never by force-pushing.
 
 [Code quality standard (days 36–40)](code-quality-v7.md)
+
+[Testing, CI/CD and security standard (days 41–50)](testing-and-security-v7.md)
