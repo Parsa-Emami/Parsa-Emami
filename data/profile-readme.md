@@ -4,7 +4,9 @@
 
 I build production Laravel backends and developer tools. I focus on tenant boundaries, API reliability, and building application security into delivery.
 
-**[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn / Contact](https://www.linkedin.com/in/parsaaemm/)
+**[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Official portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/)
+
+**پارسا امامی | مهندس نرم‌افزار** · [معرفی فارسی](https://parsaaemm.dev/fa/)
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/profile-v6/signature-mobile-dark.svg">
@@ -29,6 +31,6 @@ I build production Laravel backends and developer tools. I focus on tenant bound
 
 ## Open source & writing
 
-[Run the Attestara walkthrough](REPRODUCE.md) · [Test an Atlas lab](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [ASVS translation-validator report (open)](https://github.com/OWASP/ASVS/issues/3478) · [Technical writing](https://parsaaemm.dev/writing/)
+**Merged upstream:** [Symfony Docs — Messenger worker time-limit migration](https://github.com/symfony/symfony-docs/pull/23629).
 
-**پارسا امامی | مهندس نرم‌افزار** · [معرفی فارسی](https://parsaaemm.dev/fa/)
+[Run the Attestara walkthrough](REPRODUCE.md) · [Test an Atlas lab](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [ASVS translation-validator report (open)](https://github.com/OWASP/ASVS/issues/3478) · [Technical writing](https://parsaaemm.dev/writing/)
