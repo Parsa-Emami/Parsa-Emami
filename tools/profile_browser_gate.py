@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
 
 WIDTHS = [(320, 568), (360, 800), (390, 844), (768, 1024), (1024, 768), (1280, 800), (1440, 900), (1920, 1080)]
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +12,38 @@ ATTESTARA = 'https://parsa-emami.github.io/Attestara/'
 SHOWCASE = json.loads((ROOT / 'data/showcase.json').read_text(encoding='utf-8'))
 
 
+def browser_failures(row):
+    """Return the exact checks that failed for a rendered profile."""
+    metrics = row['metrics']
+    width, scheme = row['width'], row['theme']
+    links = metrics['links']
+    featured = ['Attestara', 'Demian', 'Backend Failure Atlas']
+    required_links = {'Official portfolio', 'Résumé', 'LinkedIn', 'Engineering evidence',
+                      'Run the Attestara walkthrough', 'OWASP ASVS proposal'}
+    checks = {
+        'http-status': row['http_status'] == 200,
+        'title': row['title'] == 'Parsa Emami',
+        'horizontal-overflow': not metrics['overflowing'],
+        'image-load': not metrics['imageFailures'],
+        'image-alt-present': not metrics['missingAlt'],
+        'image-count': metrics['imageCount'] == 2,
+        'image-alt-content': metrics['skills'] == [
+            'Build with intent. Verify with evidence. PE monogram.', SHOWCASE['capture']['alt']
+        ],
+        'required-link-labels': required_links <= set(links),
+        'featured-link-order': [link for link in links if link in featured] == featured,
+        'hero-width': metrics['heroWidth'] == (360 if width <= 640 else 760),
+        'hero-source': metrics['heroMatchesSource'],
+        'color-scheme': metrics['prefersDark'] == (scheme == 'dark'),
+        'demo-visibility-order': metrics['demoBeforeHero'],
+        'demo-target': metrics['demoHref'] == ATTESTARA + '#passport',
+    }
+    return [name for name, passed in checks.items() if not passed]
+
+
 def run():
+    from playwright.sync_api import sync_playwright
+
     OUTPUT.mkdir(exist_ok=True)
     results = []
     with sync_playwright() as playwright:
@@ -60,22 +90,8 @@ def run():
                         skills: imgs.map(n => n.alt),
                         prefersDark: matchMedia('(prefers-color-scheme: dark)').matches};
                     }""")
-                    metrics = row['metrics']
-                    expected_alt = ['Build with intent. Verify with evidence. PE monogram.', SHOWCASE['capture']['alt']]
-                    expected_width = 360 if width <= 640 else 760
-                    featured = ['Attestara', 'Demian', 'Backend Failure Atlas']
-                    required_links = {'Official portfolio', 'Résumé', 'LinkedIn', 'Engineering evidence',
-                                      'Run the Attestara walkthrough', 'OWASP ASVS proposal'}
-                    links = metrics['links']
-                    row['passed'] = bool(
-                        row['http_status'] == 200 and row['title'] == 'Parsa Emami'
-                        and not metrics['overflowing'] and not metrics['imageFailures'] and not metrics['missingAlt']
-                        and metrics['imageCount'] == 2 and metrics['skills'] == expected_alt
-                        and required_links <= set(links) and [link for link in links if link in featured] == featured
-                        and metrics['heroWidth'] == expected_width and metrics['heroMatchesSource']
-                        and metrics['prefersDark'] == (scheme == 'dark') and metrics['demoBeforeHero']
-                        and metrics['demoHref'] == ATTESTARA + '#passport'
-                    )
+                    row['failed_checks'] = browser_failures(row)
+                    row['passed'] = not row['failed_checks']
                     page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(filename), full_page=False, timeout=15000)
                 except Exception as exc:
@@ -96,6 +112,8 @@ def run():
 
 
 def capture_attestara():
+    from playwright.sync_api import sync_playwright
+
     OUTPUT.mkdir(exist_ok=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
