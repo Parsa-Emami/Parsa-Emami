@@ -31,6 +31,6 @@ I build production Laravel backends and developer tools. I focus on tenant bound
 
 ## Open source & writing
 
-**Merged upstream:** [Symfony Docs — Messenger worker time-limit migration](https://github.com/symfony/symfony-docs/pull/23629).
+**Merged upstream:** [Symfony Docs — Messenger worker time-limit migration](https://github.com/symfony/symfony-docs/pull/23629) · [Composer — global binary directory](https://github.com/composer/composer/pull/13381) · [php-amqplib — TLS upgrade guide](https://github.com/php-amqplib/php-amqplib/pull/1260).
 
 [Run the Attestara walkthrough](REPRODUCE.md) · [Test an Atlas lab](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [ASVS translation-validator report (open)](https://github.com/OWASP/ASVS/issues/3478) · [Technical writing](https://parsaaemm.dev/writing/)
