@@ -2,9 +2,11 @@
 
 **Software Engineer**
 
-I build production Laravel backends and developer tools. I focus on tenant boundaries, API reliability, and building application security into delivery.
+I build Laravel backends and developer tools. In production, I work on tenant isolation across HTTP requests, queues and console jobs. My public projects show how I test failure and recovery.
 
 **[Try the Attestara demo](https://parsa-emami.github.io/Attestara/#passport)** · [Official portfolio](https://parsaaemm.dev/) · [Résumé](https://parsaaemm.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/parsaaemm/)
+
+[Three engineering case studies](CASE-STUDIES.md) · [Recruiter brief](https://parsaaemm.dev/recruiters/)
 
 **پارسا امامی | مهندس نرم‌افزار** · [معرفی فارسی](https://parsaaemm.dev/fa/)
 
@@ -17,9 +19,9 @@ I build production Laravel backends and developer tools. I focus on tenant bound
 
 ## Selected work
 
-- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — **Start here.** Go CLI and browser viewer for release evidence. [Open the passport](https://parsa-emami.github.io/Attestara/#passport) · [Read the case study](https://parsaaemm.dev/projects/attestara/) · [Get v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). The viewer displays claims; the local CLI verifies file bytes and signer trust.
-- **[Demian](https://github.com/Parsa-Emami/Demian)** — Laravel backend and a mobile-first café arcade. [Play the unranked demo](https://parsa-emami.github.io/Demian/) · [Read the isolated backend test](https://github.com/Parsa-Emami/Demian/actions/runs/48934572294). Practice is public; the CI result is not production capacity or approval for real prizes.
-- **[Backend Failure Atlas](https://github.com/Parsa-Emami/backend-failure-atlas)** — Runnable reliability lessons. The same duplicate-payment check shows three ledger entries before the fix and one after. [See both results](https://parsa-emami.github.io/backend-failure-atlas/cases/bfa-001-duplicate-payment/index.html) · [Read the release gates](https://github.com/Parsa-Emami/backend-failure-atlas/blob/main/docs/ROADMAP.md). Public preview, not a tagged release.
+- **[Attestara](https://github.com/Parsa-Emami/Attestara)** — **Start here.** Go CLI and viewer for release evidence. [Case study](https://parsaaemm.dev/projects/attestara/) · [Get v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). The viewer displays claims. The local CLI verifies file bytes and signer trust.
+- **[Demian](https://github.com/Parsa-Emami/Demian)** — Laravel API and mobile café arcade. [Play the unranked demo](https://parsa-emami.github.io/Demian/) · [100-client CI run](https://github.com/Parsa-Emami/Demian/actions/runs/51903371788). Practice is public; the CI result is not production capacity or approval for real prizes.
+- **[Backend Failure Atlas](https://github.com/Parsa-Emami/backend-failure-atlas)** — 20 reliability labs. One payment retry scenario produces three ledger entries before the fix and one after. [See both results](https://parsa-emami.github.io/backend-failure-atlas/cases/bfa-001-duplicate-payment/index.html) · [Release gates](https://github.com/Parsa-Emami/backend-failure-atlas/blob/main/docs/ROADMAP.md). Public preview, not a tagged release.
 
 <a href="https://parsa-emami.github.io/Demian/"><img src="assets/profile-v7/demian-practice.webp" alt="Demian's pixel-art café with characters and on-screen movement controls. Open the unranked practice demo." width="584"></a>
 
@@ -31,10 +33,8 @@ I build production Laravel backends and developer tools. I focus on tenant bound
 
 ## Open source & writing
 
-**Merged upstream:** [Symfony Docs — Messenger worker time-limit migration](https://github.com/symfony/symfony-docs/pull/23629) · [Composer — global binary directory](https://github.com/composer/composer/pull/13381) · [php-amqplib — TLS upgrade guide](https://github.com/php-amqplib/php-amqplib/pull/1260).
+**Merged upstream** · [Archify regression test](https://github.com/tt-a1i/archify/pull/1852) · [Symfony Messenger guide](https://github.com/symfony/symfony-docs/pull/23629) · [Composer CLI docs](https://github.com/composer/composer/pull/13381) · [Nine accepted changes](CASE-STUDIES.md#contributions-accepted-upstream)
 
 [Run the Attestara walkthrough](REPRODUCE.md) · [OWASP ASVS proposal](https://github.com/OWASP/ASVS/issues/3448#issuecomment-7483342630) · [ASVS translation-validator report (open)](https://github.com/OWASP/ASVS/issues/3478) · [Technical writing](https://parsaaemm.dev/writing/)
 
 **Help test a backend fix.** On Windows or macOS, [run the duplicate-payment lab and share your results](https://github.com/Parsa-Emami/backend-failure-atlas/issues/7). A setup failure is useful too. If you spot a missing case, fork the project and send a regression test.
-
-Follow me for new labs, or star a project you’d like to revisit.
