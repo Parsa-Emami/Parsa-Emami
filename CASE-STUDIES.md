@@ -18,6 +18,8 @@ A phone can complete a game even when the service that records competition resul
 
 Open the [practice build](https://parsa-emami.github.io/Demian/), start Dino Run and retry after a loss. The [checked-in preview](https://github.com/Parsa-Emami/Demian/tree/main/playable) can also be served locally without a database. This tests a player journey. It does not exercise ranking, redemption or a live prize system.
 
+<a href="https://parsa-emami.github.io/Demian/"><img src="assets/profile-v7/demian-practice.webp" alt="Demian's pixel-art café with characters and on-screen movement controls. Open the unranked practice demo." width="584"></a>
+
 For the service, inspect the [isolated 100-client job](https://github.com/Parsa-Emami/Demian/actions/runs/51903371788). It passed for that CI environment. A production estimate would also need the deployed database, real traffic patterns and operational measurements.
 
 [Source](https://github.com/Parsa-Emami/Demian) · [Practice deployment](https://github.com/Parsa-Emami/Demian/actions/runs/51903371659) · [Mobile playtest](https://github.com/Parsa-Emami/Demian/issues/240)
@@ -46,17 +48,18 @@ uv run --locked bfa run BFA-008 fixed
 
 ## Contributions accepted upstream
 
-These nine pull requests were merged in eight external repositories between 12 and 22 December 2026. Each link records the change and its merge. The review applies to the contribution itself.
+I contributed these changes to nine public projects in December 2026. Each link opens the merged pull request.
 
-| Work | Merged change |
+| Project | What I changed |
 | --- | --- |
-| Regression testing | [Archify preserved command quoting in a Windows baseline test](https://github.com/tt-a1i/archify/pull/1852) |
-| Shell tooling | [Cheatsheet protected its checkout during Bash skill sync](https://github.com/AmirRghp/cheatsheet/pull/1) |
-| Framework documentation | Symfony covered the [Messenger time limit](https://github.com/symfony/symfony-docs/pull/23629) and [translation dump formats](https://github.com/symfony/symfony-docs/pull/23634) |
-| Dependency management | [Composer documented how to find its global binary directory](https://github.com/composer/composer/pull/13381) |
-| API documentation | [API Platform explained internal IRIs for nested DTOs](https://github.com/api-platform/docs/pull/2407) |
-| Upgrade guidance | [php-amqplib clarified a connection constructor change](https://github.com/php-amqplib/php-amqplib/pull/1260) |
-| Dependency injection | [PHP-DI documented constructor property promotion](https://github.com/PHP-DI/PHP-DI/pull/925) |
-| Project listing | [Awesome Honeypots added MirageMesh](https://github.com/paralax/awesome-honeypots/pull/177) |
+| unslop | [Isolated temporary files for concurrent renders](https://github.com/heydamir/unslop/pull/92), [preserved URLs in snapshots](https://github.com/heydamir/unslop/pull/91) and [fixed parsing of quoted metadata](https://github.com/heydamir/unslop/pull/93). |
+| GeoSynapse | Added [field photo review and pedestrian route analysis](https://github.com/Mahyar-Zakeri/geo-synapse/pull/1) and [kept photo controls visible on mobile](https://github.com/Mahyar-Zakeri/geo-synapse/pull/2). |
+| Archify | [Preserved Windows command quoting in a regression test](https://github.com/tt-a1i/archify/pull/1852). |
+| Composer | Updated CLI help to [locate the active global binary directory](https://github.com/composer/composer/pull/13381). |
+| Symfony | Documented [Messenger worker time limits](https://github.com/symfony/symfony-docs/pull/23629) and [translation export formats](https://github.com/symfony/symfony-docs/pull/23634). |
+| PHP-DI | Added examples of [nested configuration arrays](https://github.com/PHP-DI/PHP-DI/pull/927) and [constructor property promotion](https://github.com/PHP-DI/PHP-DI/pull/925). |
+| API Platform | Explained [how to give nested DTOs internal IRIs](https://github.com/api-platform/docs/pull/2407). |
+| php-amqplib | Documented the [SSL connection constructor change in 3.6.0](https://github.com/php-amqplib/php-amqplib/pull/1260). |
+| Awesome Honeypots | [Listed MirageMesh as a web honeypot](https://github.com/paralax/awesome-honeypots/pull/177). |
 
 [Back to profile](README.md)

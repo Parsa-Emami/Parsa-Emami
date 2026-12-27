@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -5,7 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 
-from profile_quality_gate import contrast, run
+from profile_quality_gate import check_artwork, contrast, run
+from upstream_chart import slices, render
 from profile_online_links import collect, check, github_source_url, summarize, exit_status
 
 
@@ -19,22 +21,49 @@ class ProfileQualityTests(unittest.TestCase):
     def test_minimal_public_profile(self):
         result = run()
         self.assertEqual(result['public_readme_audit']['image_count'], 2)
-        self.assertEqual(result['public_readme_audit']['local_artwork_count'], 7)
-        self.assertLessEqual(result['public_readme_audit']['artwork_bytes'], 20000)
-        self.assertGreaterEqual(result['public_readme_audit']['checked_links'], 15)
+        stats = result['public_readme_audit']
+        self.assertEqual(stats['local_artwork_count'], 2)
+        self.assertLessEqual(stats['artwork_bytes'], 20000)
+        self.assertGreaterEqual(stats['checked_links'], 20)
+        self.assertLessEqual(stats['capture_bytes'], 45000)
         public = (ROOT / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('Build with intent. Verify with evidence.', public)
-        self.assertNotIn('Hi, I\'m', public)
-        self.assertIn('assets/profile-v6/signature-light.svg', public)
+        self.assertIn('assets/profile-v8/stack.svg', public)
+        self.assertIn('assets/profile-v8/upstream.svg', public)
         self.assertNotIn('raw.githubusercontent.com', public)
-        self.assertIn('## Open source & writing', public)
-        self.assertTrue(public.startswith('# Parsa Emami\n\n**Software Engineer**'))
-        self.assertLess(public.index('#passport'), public.index('<picture>'))
-        self.assertIn('Get v1.0.0', public)
-        self.assertIn('not a tagged release', public)
-        self.assertLessEqual(result['public_readme_audit']['capture_bytes'], 45000)
-        self.assertIn('[More projects and starter issues](PROJECTS.md)', public)
-        self.assertIn('The viewer displays claims', public)
+        self.assertTrue(public.startswith('<h1 align="center">Hi, I’m Parsa Emami</h1>'))
+        self.assertIn('<strong>Software Engineer</strong>', public)
+        self.assertIn('پارسا امامی', public)
+        self.assertIn('[More projects](PROJECTS.md)', public)
+        self.assertLess(public.index('#passport'), public.index('<details>'))
+        self.assertEqual(public.count('<details>'), 1)
+        cases = (ROOT / 'CASE-STUDIES.md').read_text(encoding='utf-8')
+        self.assertIn('signer trust', cases)
+        self.assertIn('production estimate', cases)
+        self.assertIn('v1.0.0', (ROOT / 'REPRODUCE.md').read_text(encoding='utf-8'))
+
+    def test_public_artwork_rejects_remote_and_undescribed_substitutes(self):
+        public = (ROOT / 'README.md').read_text(encoding='utf-8')
+        cfg = json.loads((ROOT / 'data/showcase.json').read_text(encoding='utf-8'))
+        for key in ('stack', 'chart'):
+            for field in ('path', 'alt', 'width'):
+                bad = public.replace(str(cfg[key][field]), 'https://example.org/asset.svg')
+                with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                    check_artwork(bad, cfg)
+
+    def test_upstream_chart_has_the_same_totals_as_the_reviewed_links(self):
+        cases = (ROOT / 'CASE-STUDIES.md').read_text(encoding='utf-8')
+        self.assertEqual(slices(cases), [('unslop', 3), ('GeoSynapse', 2), ('PHP-DI', 2),
+                                         ('Symfony', 2), ('5 other projects', 5)])
+        public = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('14 merged pull requests across 9 projects', public)
+        self.assertIn('](CASE-STUDIES.md#contributions-accepted-upstream)', public)
+        self.assertIn('## Contributions accepted upstream', cases)
+        self.assertEqual(render(cases).count('<path '), 5)
+        self.assertGreater(contrast('#f4f8ff', '#101b30'), 4.5)
+        with self.assertRaisesRegex(ValueError, 'Duplicate PR'):
+            slices(cases.replace('unslop/pull/91', 'unslop/pull/92'))
+        with self.assertRaisesRegex(ValueError, 'No merged pull requests'):
+            slices('## Contributions accepted upstream\n')
 
     def test_contrast_threshold(self):
         self.assertAlmostEqual(contrast('#000000', '#ffffff'), 21)
@@ -46,6 +75,7 @@ class ProfileQualityTests(unittest.TestCase):
         self.assertTrue(any('/badge.svg?branch=main' in url for url in urls))
         self.assertTrue(any('/docs/evidence/C40.json' in url for url in urls))
         self.assertIn('https://parsaaemm.dev/resume/', urls)
+        self.assertIn('https://github.com/PHP-DI/PHP-DI/pull/927', urls)
 
     def test_github_blob_source_fallback_is_not_browser_acceptance(self):
         url = 'https://github.com/Parsa-Emami/Attestara/blob/main/docs/release/ARTIFACTS.md'
