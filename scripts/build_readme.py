@@ -155,7 +155,7 @@ def render_hybrid(p):
 
 
 def build():
-    # V6 public profile is source-controlled; the historical evidence renderer is retained.
+    # The public profile is source-controlled; the historical evidence renderer is retained.
     text = (ROOT / 'data/profile-readme.md').read_text(encoding='utf-8')
     (ROOT / 'README.md').write_text(text, encoding='utf-8')
     print('readme: wrote README.md')

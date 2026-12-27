@@ -10,6 +10,9 @@ from pathlib import Path
 from verify_profile_links import Elements, audit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from upstream_chart import render as render_chart
+
 ASSETS = ROOT / 'assets/engineering-identity-v4.1'
 SECTIONS = [
     'Professional value proposition', 'Recruiter quick access',
@@ -40,67 +43,85 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_artwork(public, showcase):
+    """Only local, passive SVGs can appear on the public profile."""
+    images = [attrs for tag, attrs in Elements(public).tags if tag == 'img']
+    require(len(images) == 2, 'Public image count drift')
+    require('srcset' not in public and '![' not in public, 'Unexpected additional image source')
+    allowed = {'svg', 'title', 'desc', 'g', 'path', 'circle', 'rect', 'text',
+               'radialGradient', 'linearGradient', 'stop'}
+    total = 0
+    for image, key in zip(images, ('stack', 'chart')):
+        spec = showcase[key]
+        source = spec['path']
+        require(source.startswith('assets/profile-v8/') and image.get('src') == source,
+                f'Unexpected {key} asset')
+        require(image.get('alt') == spec['alt'] and image.get('width') == str(spec['width']),
+                f'Incorrect {key} description or width')
+        path = ROOT / source
+        doc = ET.parse(path).getroot()
+        require(doc.tag == '{http://www.w3.org/2000/svg}svg' and
+                doc.findtext('s:title', namespaces=NS) and doc.findtext('s:desc', namespaces=NS),
+                f'Inaccessible SVG: {source}')
+        require(all(doc.get(k) == str(spec[k]) for k in ('width', 'height')),
+                f'Wrong intrinsic size: {source}')
+        for node in doc.iter():
+            require(node.tag.split('}')[-1] in allowed, f'Unsupported element in {source}')
+            for attr, value in node.attrib.items():
+                name = attr.split('}')[-1].lower()
+                require(not name.startswith('on') and name not in {'href', 'style', 'src'},
+                        f'Active attribute in {source}')
+                if 'url(' in value.lower():
+                    require(re.fullmatch(r'url\(#[A-Za-z0-9_-]+\)', value),
+                            f'External resource in {source}')
+        total += path.stat().st_size
+    require(total <= 20000, 'Public SVGs exceed the 20 KB budget')
+    return total
+
+
 def run():
     cfg = json.loads((ROOT / 'data/readme.json').read_text())
     profile = json.loads((ROOT / 'data/profile.json').read_text())
     public = (ROOT / 'README.md').read_text(encoding='utf-8')
     require(public == (ROOT / 'data/profile-readme.md').read_text(encoding='utf-8'), 'Public README differs from its source')
-    require(len(public) < 4000, 'Minimal profile exceeds size budget')
-    require(public.startswith('# Parsa Emami\n'), 'Public identity missing')
-    require(re.findall(r'^## (.+)$', public, re.M) == ['Selected work', 'Engineering focus', 'Open source & writing'], 'Public section order drift')
-    require('Build with intent. Verify with evidence.' in public, 'Personal engineering signature missing')
+    require(len(public) < 3000, 'Minimal profile exceeds size budget')
+    require(public.startswith('<h1 align="center">Hi, I’m Parsa Emami</h1>') and
+            '<strong>Software Engineer</strong>' in public, 'Public identity missing')
+    require(re.findall(r'^## (.+)$', public, re.M) == ['Selected work', 'Open source'], 'Public section order drift')
     require(profile['site']['url'] in public and profile['professional']['resume'] in public, 'Public canonical links missing')
     require('](PROFILE-EVIDENCE.md)' in public, 'Detailed engineering evidence not linked')
     showcase = json.loads((ROOT / 'data/showcase.json').read_text(encoding='utf-8'))
-    selected = public.split('## Selected work\n', 1)[1].split('## Engineering focus', 1)[0]
+    selected = public.split('## Selected work\n', 1)[1].split('## Open source', 1)[0].strip()
     repo_names = re.findall(r'^- \*\*\[[^\]]+\]\(https://github.com/Parsa-Emami/([^)/]+)\)\*\*', selected, re.M)
     require(repo_names == showcase['featured_order'] and len(set(repo_names)) == 3, 'Public showcase order drift')
-    require(public.startswith('# Parsa Emami\n\n**Software Engineer**'), 'Broad engineering identity missing')
-    require(public.index(showcase['first_action']) < public.index('<picture>'), 'Primary demo should precede artwork')
-    require(showcase['riskweft_release'] in public and showcase['riskweft_release'] not in selected, 'RiskWeft belongs outside the lead showcase')
+    require(showcase['first_action'] in selected.splitlines()[0], 'Primary demo missing from first project')
     pins = showcase['pin_target_order']
-    require(pins[:3] == repo_names and len(set(pins)) == 6, 'Pin target must lead with the three featured repos')
-    require(all(word in selected for word in ('unranked', 'not production capacity', 'three ledger entries', 'not a tagged release')), 'Flagship evidence scope missing')
-    for filename in ('PROJECTS.md', 'REPRODUCE.md'):
+    require(pins[:3] == repo_names and len(pins) == len(set(pins)) == 6, 'Pin target must lead with the three featured repos')
+    require(all(word in selected for word in ('unranked', 'three ledger entries', 'Go CLI', 'locally')), 'Flagship scope missing')
+    require(showcase['riskweft_release'] in (ROOT / 'PROJECTS.md').read_text(encoding='utf-8'), 'RiskWeft release missing')
+    for filename in ('PROJECTS.md', 'REPRODUCE.md', 'CASE-STUDIES.md'):
         require(f']({filename})' in public, f'{filename} is not discoverable')
         audit((ROOT / filename).read_text(encoding='utf-8'))
 
     public_audit = audit(public)
-    require(public_audit['image_count'] == 2, 'Public image count drift')
-    assets = ROOT / 'assets/profile-v6'
-    artwork = {}
-    expected = {f'signature{"-mobile" if mobile else ""}-{theme}.svg' for theme in ('light', 'dark') for mobile in (False, True)} | {'attestara.svg', 'cipherlint.svg', 'demian.svg'}
-    require({p.name for p in assets.glob('*.svg')} == expected, 'V6 artwork inventory drift')
-    image_refs = [attrs[k] for tag, attrs in Elements(public).tags for k in ('src', 'srcset') if k in attrs]
+    public_audit['artwork_bytes'] = check_artwork(public, showcase)
+    public_audit['local_artwork_count'] = public_audit['image_count']
+    cases = (ROOT / 'CASE-STUDIES.md').read_text(encoding='utf-8')
+    chart = showcase['chart']['path']
+    require((ROOT / chart).read_text(encoding='utf-8') == render_chart(cases),
+            'Contribution chart is stale. Run python scripts/upstream_chart.py')
+    require(public.index('<details>') < public.index(chart) < public.index('</details>'),
+            'Contribution chart must remain expandable')
+    require('](CASE-STUDIES.md#contributions-accepted-upstream)' in public, 'PR evidence missing')
     capture = showcase['capture']
-    require(set(image_refs) == {'assets/profile-v6/' + name for name in expected if name.startswith('signature')} | {capture['path']}, 'Profile image references drift')
     picture = (ROOT / capture['path']).read_bytes()
     source = (ROOT / capture['source_path']).read_bytes()
     source_blob = b'blob ' + str(len(source)).encode() + b'\0' + source
     require(hashlib.sha1(source_blob).hexdigest() == capture['source_blob'], 'Demian screenshot source changed')
     require(hashlib.sha256(picture).hexdigest() == capture['sha256'], 'Demian screenshot derivative changed')
     require(len(picture) <= 45000, 'Demian screenshot exceeds its 45 KB budget')
-    require(any(tag == 'img' and attrs.get('src') == capture['path'] and attrs.get('alt') == capture['alt'] for tag, attrs in Elements(public).tags), 'Demian screenshot accessibility drift')
+    require(any(tag == 'img' and attrs.get('src') == capture['path'] and attrs.get('alt') == capture['alt'] for tag, attrs in Elements(cases).tags), 'Demian screenshot accessibility drift')
     public_audit['capture_bytes'] = len(picture)
-    for name in sorted(expected):
-        path = assets / name
-        doc = ET.parse(path).getroot()
-        require(bool(doc.findtext('s:title', namespaces=NS)) and bool(doc.findtext('s:desc', namespaces=NS)), f'Inaccessible artwork: {name}')
-        require(all(node.tag.split('}')[-1] not in {'script', 'foreignObject', 'animate', 'set', 'image', 'use', 'style'} and not any(key.startswith('on') or key.endswith('href') for key in node.attrib) for node in doc.iter()), f'Artwork is not passive: {name}')
-        artwork[name] = path.stat().st_size
-        require(artwork[name] < 5000, f'Artwork too large: {name}')
-        if name.startswith('signature'):
-            mobile = '-mobile' in name
-            theme = 'dark' if name.endswith('-dark.svg') else 'light'
-            palette = profile['design']['themes'][theme]
-            require(doc.attrib['width'] == ('360' if mobile else '760'), f'Artwork width drift: {name}')
-            allowed = {palette['ink'], palette['subtle'], '#b83232' if theme == 'light' else palette['accent']}
-            for node in doc.iter():
-                if node.tag == '{http://www.w3.org/2000/svg}text' and 'fill' in node.attrib:
-                    require(node.attrib['fill'] in allowed and contrast(node.attrib['fill'], palette['paper']) >= 4.5, f'Insufficient contrast: {name}')
-    require(sum(artwork.values()) <= 20000, 'V6 artwork budget exceeded')
-    public_audit['artwork_bytes'] = sum(artwork.values())
-    public_audit['local_artwork_count'] = len(artwork)
     readme = (ROOT / 'PROFILE-EVIDENCE.md').read_text(encoding='utf-8')
     visible = readme.split('<details>', 1)[0]
     require(re.findall(r'^## (.+)$', visible, re.M) == SECTIONS, 'V4 architecture drift')

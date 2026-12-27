@@ -104,11 +104,14 @@ class ProfessionalIdentityTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         source = (ROOT / 'data' / 'profile-readme.md').read_text(encoding='utf-8')
         self.assertEqual(readme, source)
-        self.assertIn('[Try the Attestara demo]', readme)
         work = readme.split('## Selected work\n', 1)[1].lstrip().splitlines()
-        self.assertTrue(work[0].startswith('- **[Attestara]('))
-        self.assertIn('**Start here.**', work[0])
-        self.assertIn('[ASVS translation-validator report (open)]', readme)
+        self.assertTrue(work[0].startswith('- **[Backend Failure Atlas]('))
+        self.assertIn('bfa-001-duplicate-payment/index.html#evidence', work[0])
+        self.assertIn('Attestara/#passport', work[1])
+        self.assertIn('](REPRODUCE.md)', work[1])
+        self.assertIn('](https://parsa-emami.github.io/Demian/)', work[2])
+        self.assertIn('backend-failure-atlas/issues/7', readme)
+        self.assertIn('OWASP/ASVS/issues/3448', self.visible)
 
     def test_archived_visual_reference_does_not_masquerade_as_current_stats(self):
         self.assertEqual(self.visible.count("<picture>"), 2)

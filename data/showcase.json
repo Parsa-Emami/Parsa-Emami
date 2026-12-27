@@ -1,12 +1,35 @@
 {
-  "featured_order": ["Attestara", "Demian", "backend-failure-atlas"],
-  "pin_target_order": ["Attestara", "Demian", "backend-failure-atlas", "Riskweft", "Miragemesh", "schema-rehearsal"],
+  "featured_order": [
+    "backend-failure-atlas",
+    "Attestara",
+    "Demian"
+  ],
+  "pin_target_order": [
+    "backend-failure-atlas",
+    "Attestara",
+    "Demian",
+    "Riskweft",
+    "schema-rehearsal",
+    "Miragemesh"
+  ],
   "pin_notes": {
     "Cipherlint": "Use MirageMesh until CipherLint has a public release.",
     "schema-rehearsal": "Keep as an explicitly experimental companion, not a released flagship."
   },
-  "first_action": "https://parsa-emami.github.io/Attestara/#passport",
+  "first_action": "https://parsa-emami.github.io/backend-failure-atlas/cases/bfa-001-duplicate-payment/index.html#evidence",
   "riskweft_release": "https://github.com/Parsa-Emami/Riskweft/releases/tag/v1.0.0",
+  "stack": {
+    "path": "assets/profile-v8/stack.svg",
+    "alt": "PHP, Laravel, Go, Python, TypeScript and PostgreSQL",
+    "width": 404,
+    "height": 56
+  },
+  "chart": {
+    "path": "assets/profile-v8/upstream.svg",
+    "alt": "14 merged pull requests across 9 projects. Three in unslop, two each in GeoSynapse, PHP-DI and Symfony, and one each in five other projects.",
+    "width": 394,
+    "height": 184
+  },
   "capture": {
     "path": "assets/profile-v7/demian-practice.webp",
     "alt": "Demian's pixel-art café with characters and on-screen movement controls. Open the unranked practice demo.",

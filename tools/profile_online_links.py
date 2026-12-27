@@ -20,7 +20,8 @@ MANUAL_CODES = {401, 403, 429, 999}
 
 
 def collect():
-    text = '\n'.join((ROOT / name).read_text(encoding='utf-8') for name in ('README.md', 'PROFILE-EVIDENCE.md'))
+    files = ('README.md', 'PROFILE-EVIDENCE.md', 'CASE-STUDIES.md')
+    text = '\n'.join((ROOT / name).read_text(encoding='utf-8') for name in files)
     urls = set(re.findall(r'\]\((https://[^\s)]+)\)', text))
     for _, attrs in Elements(text).tags:
         for key in ('href', 'src', 'srcset'):
