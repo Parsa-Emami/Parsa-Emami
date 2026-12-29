@@ -59,7 +59,7 @@ I contributed these changes to nine public projects in December 2026. Each link 
 | Symfony | Documented [Messenger worker time limits](https://github.com/symfony/symfony-docs/pull/23629) and [translation export formats](https://github.com/symfony/symfony-docs/pull/23634). |
 | PHP-DI | Added examples of [nested configuration arrays](https://github.com/PHP-DI/PHP-DI/pull/927) and [constructor property promotion](https://github.com/PHP-DI/PHP-DI/pull/925). |
 | API Platform | Explained [how to give nested DTOs internal IRIs](https://github.com/api-platform/docs/pull/2407). |
-| php-amqplib | Documented the [SSL connection constructor change in 3.6.0](https://github.com/php-amqplib/php-amqplib/pull/1260). |
+| php-amqplib | Documented the [SSL connection constructor change in 3.6.0](https://github.com/php-amqplib/php-amqplib/pull/1260), wrote [runnable RabbitMQ examples](https://github.com/php-amqplib/php-amqplib/pull/1266) and [fixed the headers exchange demo arguments](https://github.com/php-amqplib/php-amqplib/pull/1267). |
 | Awesome Honeypots | [Listed MirageMesh as a web honeypot](https://github.com/paralax/awesome-honeypots/pull/177). |
 
 [Back to profile](README.md)

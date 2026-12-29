@@ -26,7 +26,7 @@
   },
   "chart": {
     "path": "assets/profile-v8/upstream.svg",
-    "alt": "14 merged pull requests across 9 projects. Three in unslop, two each in GeoSynapse, PHP-DI and Symfony, and one each in five other projects.",
+    "alt": "16 merged pull requests across 9 projects. Three each in php-amqplib and unslop, two each in GeoSynapse, PHP-DI and Symfony, and one each in four other projects.",
     "width": 394,
     "height": 184
   },

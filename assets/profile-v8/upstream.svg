@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="394" height="184" viewBox="0 0 394 184" role="img" aria-labelledby="title desc">
-  <title id="title">14 merged pull requests by project</title>
-  <desc id="desc">unslop (3), GeoSynapse (2), PHP-DI (2), Symfony (2), 5 other projects (5)</desc>
+  <title id="title">16 merged pull requests by project</title>
+  <desc id="desc">php-amqplib (3), unslop (3), GeoSynapse (2), PHP-DI (2), 5 other projects (6)</desc>
   <rect width="394" height="184" rx="16" fill="#101b30"/>
-  <path d="M91 92 L91.000 21.000 A71 71 0 0 1 160.220 76.201 Z" fill="#63e1cc" stroke="#101b30" stroke-width="2"/>
+  <path d="M91 92 L91.000 21.000 A71 71 0 0 1 156.595 64.829 Z" fill="#63e1cc" stroke="#101b30" stroke-width="2"/>
   <g transform="translate(185 32)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
     <circle r="5" fill="#63e1cc"/>
+    <text x="15" y="6">php-amqplib</text>
+    <text x="185" y="6" text-anchor="end" font-weight="bold">3</text>
+  </g>
+  <path d="M91 92 L156.595 64.829 A71 71 0 0 1 141.205 142.205 Z" fill="#9fb5ff" stroke="#101b30" stroke-width="2"/>
+  <g transform="translate(185 62)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
+    <circle r="5" fill="#9fb5ff"/>
     <text x="15" y="6">unslop</text>
     <text x="185" y="6" text-anchor="end" font-weight="bold">3</text>
   </g>
-  <path d="M91 92 L160.220 76.201 A71 71 0 0 1 146.510 136.268 Z" fill="#9fb5ff" stroke="#101b30" stroke-width="2"/>
-  <g transform="translate(185 62)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
-    <circle r="5" fill="#9fb5ff"/>
+  <path d="M91 92 L141.205 142.205 A71 71 0 0 1 91.000 163.000 Z" fill="#ffba85" stroke="#101b30" stroke-width="2"/>
+  <g transform="translate(185 92)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
+    <circle r="5" fill="#ffba85"/>
     <text x="15" y="6">GeoSynapse</text>
     <text x="185" y="6" text-anchor="end" font-weight="bold">2</text>
   </g>
-  <path d="M91 92 L146.510 136.268 A71 71 0 0 1 91.000 163.000 Z" fill="#ffba85" stroke="#101b30" stroke-width="2"/>
-  <g transform="translate(185 92)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
-    <circle r="5" fill="#ffba85"/>
+  <path d="M91 92 L91.000 163.000 A71 71 0 0 1 40.795 142.205 Z" fill="#eb9acf" stroke="#101b30" stroke-width="2"/>
+  <g transform="translate(185 122)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
+    <circle r="5" fill="#eb9acf"/>
     <text x="15" y="6">PHP-DI</text>
     <text x="185" y="6" text-anchor="end" font-weight="bold">2</text>
   </g>
-  <path d="M91 92 L91.000 163.000 A71 71 0 0 1 35.490 136.268 Z" fill="#eb9acf" stroke="#101b30" stroke-width="2"/>
-  <g transform="translate(185 122)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
-    <circle r="5" fill="#eb9acf"/>
-    <text x="15" y="6">Symfony</text>
-    <text x="185" y="6" text-anchor="end" font-weight="bold">2</text>
-  </g>
-  <path d="M91 92 L35.490 136.268 A71 71 0 0 1 91.000 21.000 Z" fill="#8798b2" stroke="#101b30" stroke-width="2"/>
+  <path d="M91 92 L40.795 142.205 A71 71 0 0 1 91.000 21.000 Z" fill="#8798b2" stroke="#101b30" stroke-width="2"/>
   <g transform="translate(185 152)" font-family="Arial, sans-serif" font-size="16" fill="#f4f8ff">
     <circle r="5" fill="#8798b2"/>
     <text x="15" y="6">5 other projects</text>
-    <text x="185" y="6" text-anchor="end" font-weight="bold">5</text>
+    <text x="185" y="6" text-anchor="end" font-weight="bold">6</text>
   </g>
 </svg>

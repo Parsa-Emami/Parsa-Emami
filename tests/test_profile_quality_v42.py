@@ -52,10 +52,10 @@ class ProfileQualityTests(unittest.TestCase):
 
     def test_upstream_chart_has_the_same_totals_as_the_reviewed_links(self):
         cases = (ROOT / 'CASE-STUDIES.md').read_text(encoding='utf-8')
-        self.assertEqual(slices(cases), [('unslop', 3), ('GeoSynapse', 2), ('PHP-DI', 2),
-                                         ('Symfony', 2), ('5 other projects', 5)])
+        self.assertEqual(slices(cases), [('php-amqplib', 3), ('unslop', 3), ('GeoSynapse', 2),
+                                         ('PHP-DI', 2), ('5 other projects', 6)])
         public = (ROOT / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('14 merged pull requests across 9 projects', public)
+        self.assertIn('16 merged pull requests across 9 projects', public)
         self.assertIn('](CASE-STUDIES.md#contributions-accepted-upstream)', public)
         self.assertIn('## Contributions accepted upstream', cases)
         self.assertEqual(render(cases).count('<path '), 5)
