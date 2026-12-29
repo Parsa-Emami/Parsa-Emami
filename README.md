@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://parsaaemm.dev/">Portfolio</a> &nbsp;·&nbsp;
   <a href="https://parsaaemm.dev/resume/">Résumé</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/parsaaemm/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/parsaaemm/">LinkedIn</a> (parsaaemm) &nbsp;·&nbsp;
   <a href="https://parsaaemm.dev/fa/" dir="rtl">پارسا امامی</a>
 </p>
 
@@ -22,16 +22,16 @@
 - **[Attestara](https://github.com/Parsa-Emami/Attestara)** · [Inspect a release report](https://parsa-emami.github.io/Attestara/#passport), then [verify the files and signer locally](REPRODUCE.md) with the Go CLI.
 - **[Demian](https://github.com/Parsa-Emami/Demian)** · A café arcade with a Laravel backend. [Play an unranked round](https://parsa-emami.github.io/Demian/) without the API.
 
-[Three engineering decisions](CASE-STUDIES.md) · [More projects](PROJECTS.md) · [Engineering evidence](PROFILE-EVIDENCE.md)
+[Three engineering decisions](CASE-STUDIES.md) · [More projects](PROJECTS.md) · [Portfolio case studies](https://parsaaemm.dev/projects/) · [Engineering evidence](PROFILE-EVIDENCE.md)
 
 ## Open source
 
 I [isolated concurrent renders in unslop](https://github.com/heydamir/unslop/pull/92) and wrote about [Symfony worker time limits](https://github.com/symfony/symfony-docs/pull/23629) and [Composer’s global bin directory](https://github.com/composer/composer/pull/13381).
 
 <details>
-<summary>14 merged pull requests across 9 projects · December 2026</summary>
+<summary>16 merged pull requests across 9 projects · 1–29 December 2026</summary>
 
-<a href="CASE-STUDIES.md#contributions-accepted-upstream"><img src="assets/profile-v8/upstream.svg" width="394" alt="14 merged pull requests across 9 projects. Three in unslop, two each in GeoSynapse, PHP-DI and Symfony, and one each in five other projects."></a>
+<a href="CASE-STUDIES.md#contributions-accepted-upstream"><img src="assets/profile-v8/upstream.svg" width="394" alt="16 merged pull requests across 9 projects. Three each in php-amqplib and unslop, two each in GeoSynapse, PHP-DI and Symfony, and one each in four other projects."></a>
 
 [Explore the changes](CASE-STUDIES.md#contributions-accepted-upstream)
 
